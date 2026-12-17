@@ -5,6 +5,59 @@ body {
   background-color: #FFFFFF;
 }
 
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 20px;
+  border: 1.5px solid transparent;
+  border-radius: 10px;
+  background-color: transparent;
+  color: #222831;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.5s ease, border-color 0.5s ease, color 0.5s ease;
+}
+.btn:focus-visible {
+  outline: 2px solid #C2560C;
+  outline-offset: 2px;
+}
+.btn--primary {
+  background-color: #F97316;
+  color: #222831;
+}
+.btn--primary:hover {
+  background-color: #EA580C;
+}
+.btn--outline {
+  border-color: #222831;
+}
+.btn--outline:hover {
+  background-color: #F6F5F3;
+}
+.btn--lg {
+  height: 52px;
+  padding: 0 28px;
+  border-radius: 12px;
+  font-size: 16px;
+}
+.btn--icon {
+  width: 44px;
+  padding: 0;
+}
+
 .logo {
   font-weight: 800;
   font-size: 24px;
@@ -25,9 +78,6 @@ body {
   z-index: 10;
 }
 .header__container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 24px;
   display: flex;
   align-items: center;
   gap: 24px;
@@ -43,6 +93,7 @@ body {
   font-weight: 500;
   color: #222831;
   text-decoration: none;
+  transition: color 0.5s ease;
 }
 .header__nav a:hover {
   color: #C2560C;
@@ -54,37 +105,23 @@ body {
   margin-left: auto;
 }
 .header__search {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  border-radius: 10px;
   background-color: #FFFFFF;
   border: 1px solid #ECEAE6;
-  color: #222831;
   font-size: 16px;
 }
+.header__search:hover {
+  background-color: #F6F5F3;
+}
 .header__login {
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  height: 44px;
-  padding: 0 18px;
-  border-radius: 10px;
   border: 2px solid #EA580C;
-  font-size: 15px;
-  font-weight: 700;
-  color: #222831;
-  text-decoration: none;
   background-color: #FFF4EC;
 }
 .header__login i {
   color: #C2560C;
   font-size: 18px;
+}
+.header__login:hover {
+  background-color: #FFE7D4;
 }
 
 /*# sourceMappingURL=style.css.map */

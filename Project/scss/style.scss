@@ -1,9 +1,6 @@
-// ===== Переменные =====
-
-// Шрифт
 $font-family: 'Manrope', sans-serif;
 
-// Цвета
+
 $color-bg: #FFFFFF; // фон страницы
 $color-bg-section: #F6F5F3; // фон секций и карточек
 $color-text: #222831; // основной текст
@@ -12,7 +9,7 @@ $color-accent: #F97316; // фон главных кнопок
 $color-accent-dark: #C2560C; // цены, ссылки, «Salon» в логотипе
 $color-border: #ECEAE6; // рамки и разделители
 
-// Отступы — только эти значения
+
 $space-8: 8px;
 $space-12: 12px;
 $space-16: 16px;
@@ -21,13 +18,16 @@ $space-24: 24px;
 $space-40: 40px;
 $space-48: 48px;
 
-// Размеры
+
 $container: 1200px; // максимальная ширина контента
 $control-h: 44px; // высота кнопок и полей
 $radius-sm: 10px; // кнопки, поля
 $radius-md: 16px; // карточки, форма
 
-// ===== Общее =====
+
+$transition: 0.5s ease; // плавная смена свойств при наведении
+
+
 
 body {
     font-family: $font-family;
@@ -35,6 +35,75 @@ body {
     color: $color-text;
     background-color: $color-bg;
 }
+
+
+.container {
+    max-width: $container;
+    margin: 0 auto;
+    padding: 0 $space-24;
+}
+
+
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: $space-8;
+    height: $control-h;
+    padding: 0 $space-20;
+    border: 1.5px solid transparent;
+    border-radius: $radius-sm;
+    background-color: transparent;
+    color: $color-text;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color $transition, border-color $transition, color $transition;
+
+    &:focus-visible {
+        outline: 2px solid $color-accent-dark;
+        outline-offset: 2px;
+    }
+
+
+    &--primary {
+        background-color: $color-accent;
+        color: $color-text;
+
+        &:hover {
+            background-color: #EA580C;
+        }
+    }
+
+
+    &--outline {
+        border-color: $color-text;
+
+        &:hover {
+            background-color: $color-bg-section;
+        }
+    }
+
+
+    &--lg {
+        height: 52px;
+        padding: 0 28px;
+        border-radius: 12px;
+        font-size: 16px;
+    }
+
+
+    &--icon {
+        width: $control-h;
+        padding: 0;
+    }
+}
+
+
 
 .logo {
     font-weight: 800;
@@ -49,7 +118,6 @@ body {
 }
 
 
-
 .header {
     background-color: $color-bg;
     padding: $space-16 0;
@@ -59,9 +127,6 @@ body {
     z-index: 10;
 
     &__container {
-        max-width: $container;
-        margin: 0 auto;
-        padding: 0 $space-24;
         display: flex;
         align-items: center;
         gap: $space-24;
@@ -78,6 +143,7 @@ body {
             font-weight: 500;
             color: $color-text;
             text-decoration: none;
+            transition: color $transition;
 
             &:hover {
                 color: $color-accent-dark;
@@ -92,39 +158,29 @@ body {
         margin-left: auto;
     }
 
+
     &__search {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        cursor: pointer;
-        width: $control-h;
-        height: $control-h;
-        padding: 0;
-        border-radius: $radius-sm;
         background-color: $color-bg;
         border: 1px solid $color-border;
-        color: $color-text;
-        font-size: $space-16;
+        font-size: 16px; // размер иконки
+
+        &:hover {
+            background-color: $color-bg-section;
+        }
     }
 
+
     &__login {
-        cursor: pointer;
-        display: inline-flex;
-        align-items: center;
-        gap: $space-8;
-        height: $control-h;
-        padding: 0 18px;
-        border-radius: $radius-sm;
         border: 2px solid #EA580C;
-        font-size: 15px;
-        font-weight: 700;
-        color: $color-text;
-        text-decoration: none;
         background-color: #FFF4EC;
 
         i {
             color: $color-accent-dark;
             font-size: 18px;
+        }
+
+        &:hover {
+            background-color: #FFE7D4;
         }
     }
 }
