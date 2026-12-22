@@ -1,0 +1,582 @@
+$font-family: 'Manrope', sans-serif;
+
+
+$color-bg: #FFFFFF; // фон страницы
+$color-bg-section: #F6F5F3; // фон секций и карточек
+$color-text: #222831; // основной текст
+$color-text-muted: #4A4F57; // второстепенный текст: подписи, характеристики
+$color-accent: #F97316; // фон главных кнопок
+$color-accent-dark: #C2560C; // цены, ссылки, «Salon» в логотипе
+$color-border: #ECEAE6; // рамки и разделители
+
+
+$space-8: 8px;
+$space-12: 12px;
+$space-16: 16px;
+$space-20: 20px;
+$space-24: 24px;
+$space-40: 40px;
+$space-48: 48px;
+
+
+$container: 1200px; // максимальная ширина контента
+$control-h: 44px; // высота кнопок и полей
+$radius-sm: 10px; // кнопки, поля
+$radius-md: 16px; // карточки, форма
+
+
+$transition: 0.5s ease; // плавная смена свойств при наведении
+
+
+
+// ширина елемента включає padding і border — інакше width: 100% вилазить за межі
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+
+body {
+    font-family: $font-family;
+    margin: 0;
+    color: $color-text;
+    background-color: $color-bg;
+}
+
+
+.container {
+    max-width: $container + $space-24 * 2; // 1200px контенту + бокові відступи (border-box)
+    margin: 0 auto;
+    padding: 0 $space-24;
+}
+
+
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: $space-8;
+    height: $control-h;
+    padding: 0 $space-20;
+    border: 1.5px solid transparent;
+    border-radius: $radius-sm;
+    background-color: transparent;
+    color: $color-text;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color $transition, border-color $transition, color $transition;
+
+    &:focus-visible {
+        outline: 2px solid $color-accent-dark;
+        outline-offset: 2px;
+    }
+
+
+    &--primary {
+        background-color: $color-accent;
+        color: $color-text;
+
+        &:hover {
+            background-color: #EA580C;
+        }
+    }
+
+
+    &--outline {
+        border-color: $color-text;
+
+        &:hover {
+            background-color: $color-bg-section;
+        }
+    }
+
+
+    &--lg {
+        height: 52px;
+        padding: 0 28px;
+        border-radius: 12px;
+        font-size: 16px;
+    }
+
+
+    &--icon {
+        width: $control-h;
+        padding: 0;
+    }
+}
+
+
+
+.logo {
+    font-weight: 800;
+    font-size: 24px;
+    color: $color-text;
+    letter-spacing: -0.5px;
+    text-decoration: none;
+
+    span {
+        color: $color-accent-dark;
+    }
+}
+
+
+.header {
+    background-color: $color-bg;
+    padding: $space-16 0;
+    border-bottom: 1px solid $color-border;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+
+    &__container {
+        display: flex;
+        align-items: center;
+        gap: $space-24;
+        flex-wrap: wrap;
+    }
+
+    &__nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: $space-24;
+
+        a {
+            font-size: 15px;
+            font-weight: 500;
+            color: $color-text;
+            text-decoration: none;
+            transition: color $transition;
+
+            &:hover {
+                color: $color-accent-dark;
+            }
+        }
+    }
+
+    &__actions {
+        display: flex;
+        align-items: center;
+        gap: $space-12;
+        margin-left: auto;
+    }
+
+
+    &__search {
+        background-color: $color-bg;
+        border: 1px solid $color-border;
+        font-size: 16px; // размер иконки
+
+        &:hover {
+            background-color: $color-bg-section;
+        }
+    }
+
+
+    &__login {
+        border: 2px solid #EA580C;
+        background-color: #FFF4EC;
+
+        i {
+            color: $color-accent-dark;
+            font-size: 18px;
+        }
+
+        &:hover {
+            background-color: #FFE7D4;
+        }
+    }
+}
+
+
+// ---------- Секції ----------
+
+.section {
+    padding-top: $space-48;
+
+    &--last {
+        padding-bottom: $space-48;
+    }
+
+    &__head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: $space-16;
+        margin-bottom: $space-20;
+
+        .section__title {
+            margin-bottom: 0;
+        }
+    }
+
+    &__title {
+        margin: 0 0 $space-20;
+        font-size: 28px;
+        font-weight: 800;
+    }
+
+    &__link {
+        font-size: 15px;
+        font-weight: 700;
+        color: $color-accent-dark;
+        transition: color $transition;
+
+        &:hover {
+            color: #9A4409;
+        }
+    }
+}
+
+
+
+// ---------- Банер ----------
+
+.hero {
+    background-color: $color-bg-section;
+    padding: $space-48 0;
+
+    &__container {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: $space-40;
+    }
+
+    &__content {
+        flex: 1 1 420px;
+        display: flex;
+        flex-direction: column;
+        gap: $space-20;
+    }
+
+    &__eyebrow {
+        margin: 0;
+        font-size: 14px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: $color-accent-dark;
+    }
+
+    &__title {
+        margin: 0;
+        font-size: 52px;
+        font-weight: 800;
+        line-height: 1.1;
+        letter-spacing: -1px;
+    }
+
+    &__text {
+        margin: 0;
+        font-size: 18px;
+        line-height: 1.6;
+        color: $color-text-muted;
+    }
+
+    &__actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: $space-12;
+    }
+
+    &__image {
+        flex: 1 1 420px;
+        min-width: 0;
+        height: 360px;
+        object-fit: cover;
+        border-radius: 20px;
+        background-color: #E6E3DE; // видно, поки фото не завантажилось
+    }
+}
+
+
+
+// ---------- Що вас цікавить ----------
+
+.interests {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: $space-16;
+}
+
+.interest {
+    display: flex;
+    flex-direction: column;
+    gap: $space-8;
+    padding: $space-24;
+    border-radius: $radius-md;
+    background-color: $color-bg-section;
+    color: $color-text;
+    text-decoration: none;
+    transition: background-color $transition;
+
+    &:hover {
+        background-color: $color-border;
+    }
+
+    &__icon {
+        font-size: 22px;
+        color: $color-accent-dark;
+    }
+
+    &__title {
+        font-size: 20px;
+        font-weight: 700;
+    }
+
+    &__text {
+        font-size: 14px;
+        color: $color-text-muted;
+    }
+}
+
+
+
+// ---------- Пошук ----------
+
+.search {
+    display: flex;
+    flex-direction: column;
+    gap: $space-16;
+    padding: $space-24;
+    border: 1px solid $color-border;
+    border-radius: $radius-md;
+
+    &__title {
+        margin: 0;
+        font-size: 22px;
+        font-weight: 800;
+    }
+
+    &__grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+        gap: $space-12;
+    }
+
+    &__field {
+        display: flex;
+        flex-direction: column;
+        gap: $space-8;
+    }
+
+    &__label {
+        font-size: 13px;
+        font-weight: 500;
+        color: $color-text-muted;
+    }
+
+    &__control {
+        height: $control-h;
+        padding: 0 $space-12;
+        border: 1px solid #DAD7D1;
+        border-radius: $radius-sm;
+        background-color: $color-bg;
+        color: $color-text;
+        font-family: inherit;
+        font-size: 15px;
+        transition: border-color $transition;
+
+        &:focus {
+            outline: none;
+            border-color: $color-accent-dark;
+        }
+    }
+
+    &__submit {
+        align-self: flex-start;
+        min-width: 180px;
+    }
+}
+
+
+
+// ---------- Картки авто ----------
+
+.cars {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: $space-20;
+}
+
+.car-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid $color-border;
+    border-radius: $radius-md;
+    background-color: $color-bg;
+
+    &__photo {
+        position: relative;
+        height: 170px;
+        background-color: #E6E3DE; // заглушка, поки немає фото
+    }
+
+    &__img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    &__badge {
+        position: absolute;
+        top: $space-12;
+        left: $space-12;
+        padding: 5px $space-12;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 700;
+
+        &--new {
+            background-color: #166534;
+            color: #FFFFFF;
+        }
+
+        &--used {
+            background-color: #DBEAFE;
+            color: #1E3A8A;
+        }
+    }
+
+    &__body {
+        flex: 1; // тягнемо тіло на всю висоту, щоб кнопки стояли на одному рівні
+        display: flex;
+        flex-direction: column;
+        gap: $space-8;
+        padding: $space-16;
+    }
+
+    &__top {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: $space-8;
+    }
+
+    &__title {
+        margin: 0;
+        font-size: 17px;
+        font-weight: 700;
+    }
+
+    &__fav {
+        flex-shrink: 0;
+        width: $control-h;
+        height: $control-h;
+        margin: -$space-12 (-$space-12) 0 0; // зона натискання 44px, але іконка стоїть у куті
+        border: none;
+        background: none;
+        color: $color-text;
+        font-size: 16px;
+        cursor: pointer;
+        transition: color $transition;
+
+        &:hover {
+            color: $color-accent-dark;
+        }
+    }
+
+    &__price {
+        margin: 0;
+        font-size: 22px;
+        font-weight: 800;
+        color: $color-accent-dark;
+    }
+
+    &__specs {
+        margin: 0;
+        font-size: 14px;
+        color: $color-text-muted;
+    }
+
+    &__more {
+        margin-top: auto;
+        width: 100%;
+    }
+}
+
+
+
+// ---------- Тест-драйв ----------
+
+.cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: $space-24;
+    padding: $space-40;
+    border-radius: 20px;
+    background-color: #222831;
+
+    &__title {
+        margin: 0 0 $space-8;
+        font-size: 30px;
+        font-weight: 800;
+        color: #FFFFFF;
+    }
+
+    &__text {
+        margin: 0;
+        font-size: 16px;
+        color: #D3D5D9;
+    }
+}
+
+
+
+// ---------- Футер ----------
+
+.footer {
+    padding: $space-40 0;
+    background-color: $color-bg-section;
+
+    &__container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: $space-40;
+    }
+
+    &__col {
+        display: flex;
+        flex-direction: column;
+        gap: $space-8;
+    }
+
+    &__logo {
+        font-size: 22px;
+    }
+
+    &__title {
+        margin: 0 0 4px;
+        font-size: 15px;
+        font-weight: 700;
+    }
+
+    &__text {
+        margin: 0;
+        font-size: 14px;
+        color: $color-text-muted;
+    }
+
+    &__link {
+        font-size: 14px;
+        color: $color-accent-dark;
+        text-decoration: none;
+        transition: color $transition;
+
+        &:hover {
+            color: #9A4409;
+        }
+    }
+}

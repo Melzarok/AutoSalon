@@ -1,0 +1,111 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1">
+  <Class Name="AutoSalonDesktop.Models.Car">
+    <Position X="3.5" Y="10.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAIAEAAFFQAAAAACAAAAAAAAAAIAAAAAAEgAgAABAAA=</HashCode>
+      <FileName>Models\Car.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="AutoSalonDesktop.Models.Client">
+    <Position X="8" Y="10.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAEkAAACCAAIAAAAAQAAAAAAAAAAACAgAAIAAAAIg=</HashCode>
+      <FileName>Models\Client.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="AutoSalonDesktop.Models.EntityBase">
+    <Position X="6.75" Y="7.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>ACACEAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Models\EntityBase.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="AutoSalonDesktop.Models.Sale">
+    <Position X="10.25" Y="10.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAEEAAAQCAAAAAgAAoBADBAAAAAAABQQAAAAAAAAg=</HashCode>
+      <FileName>Models\Sale.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="AutoSalonDesktop.Models.User">
+    <Position X="5.75" Y="10.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>BAIAEAAAAAAAAAASEEAAAAAACAAAAAAAAAAQAAAAAAA=</HashCode>
+      <FileName>Models\User.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="AutoSalonDesktop.Collections.CarCollection">
+    <Position X="0.5" Y="5.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAACAAAAAAAAAAAAAAAAAAAAgEABBAAAAAAA=</HashCode>
+      <FileName>Collections\CarCollection.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="AutoSalonDesktop.Collections.ClientCollection">
+    <Position X="5" Y="5.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAACAAA=</HashCode>
+      <FileName>Collections\ClientCollection.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="AutoSalonDesktop.Collections.EntityCollection&lt;T&gt;">
+    <Position X="3.75" Y="1.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAIAAAAAAQAAAAAABAgQBAQAAAABAAAAAgAAAAAAAAA=</HashCode>
+      <FileName>Collections\EntityCollection.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="AutoSalonDesktop.Collections.SaleCollection">
+    <Position X="2.75" Y="5.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAAAAAAA=</HashCode>
+      <FileName>Collections\SaleCollection.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="AutoSalonDesktop.Collections.UserCollection">
+    <Position X="7.25" Y="5.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAA=</HashCode>
+      <FileName>Collections\UserCollection.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Interface Name="AutoSalonDesktop.Models.IValidatable" Collapsed="true">
+    <Position X="12.75" Y="1.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Models\IValidatable.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Enum Name="AutoSalonDesktop.Models.CarStatus" Collapsed="true">
+    <Position X="12.75" Y="2.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAABAAAAAABAAAAAAAAACAAAAAAAAAAA=</HashCode>
+      <FileName>Models\Car.cs</FileName>
+    </TypeIdentifier>
+  </Enum>
+  <Enum Name="AutoSalonDesktop.Models.PaymentMethod" Collapsed="true">
+    <Position X="14.5" Y="2.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAQAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Models\Sale.cs</FileName>
+    </TypeIdentifier>
+  </Enum>
+  <Enum Name="AutoSalonDesktop.Models.PaymentType" Collapsed="true">
+    <Position X="12.75" Y="3" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAgAAAAAAAAA=</HashCode>
+      <FileName>Models\Sale.cs</FileName>
+    </TypeIdentifier>
+  </Enum>
+  <Enum Name="AutoSalonDesktop.Models.UserRole" Collapsed="true">
+    <Position X="14.5" Y="3" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAABAAAAAAAAAAAAAAAQAAAAAABAAAAAAAAAAAAAQ=</HashCode>
+      <FileName>Models\User.cs</FileName>
+    </TypeIdentifier>
+  </Enum>
+  <Font Name="Segoe UI" Size="9" />
+</ClassDiagram>

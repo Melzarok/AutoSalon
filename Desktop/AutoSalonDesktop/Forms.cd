@@ -1,0 +1,46 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1">
+  <Class Name="AutoSalonDesktop.Forms.ClientForm">
+    <Position X="3.5" Y="1.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AACRBBAGAAACAAAAAAAAAAQAAABAAIAgAAAAAAgAAEQ=</HashCode>
+      <FileName>Forms\ClientForm.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="AutoSalonDesktop.Forms.LoginForm">
+    <Position X="5.25" Y="1.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAgAAAEAAAAAACAAAAAAAAAAAAAAAAAAAAAAAIgAAAQ=</HashCode>
+      <FileName>Forms\LoginForm.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="AutoSalonDesktop.Forms.MainForm">
+    <Position X="7" Y="1.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>IAAIAKAEAAASAoKkGiQCKgCgoAYCAMIDFQiEmIggAAg=</HashCode>
+      <FileName>Forms\MainForm.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="AutoSalonDesktop.Forms.ReportForm">
+    <Position X="3.5" Y="6.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAhgAACQAAEAAAAAgEAAAAAAAAACAAAAAIEAgAgAAQA=</HashCode>
+      <FileName>Forms\ReportForm.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="AutoSalonDesktop.Forms.SaleForm">
+    <Position X="5.25" Y="4.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AACQAAAABAAAEAgAAAAEAAAEAAAAAAAQEQAAEAoAAQw=</HashCode>
+      <FileName>Forms\SaleForm.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="AutoSalonDesktop.Forms.StaffForm">
+    <Position X="9" Y="1.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAgQAAEAAAABAAAAAAAAAAQAAAAAAAAAEAAAAIgAAAQ=</HashCode>
+      <FileName>Forms\StaffForm.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Font Name="Segoe UI" Size="9" />
+</ClassDiagram>

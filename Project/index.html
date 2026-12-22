@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AutoSalon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+  <!-- ШАПКА -->
+  <header class="header">
+    <div class="header__container container">
+      <a href="index.html" class="logo">Auto<span>Salon</span></a>
+
+      <nav class="header__nav">
+        <a href="#">Каталог</a>
+        <a href="#">Нові авто</a>
+        <a href="#">З пробігом</a>
+        <a href="#">Тест-драйв</a>
+        <a href="#contacts">Контакти</a>
+      </nav>
+
+      <div class="header__actions">
+        <button type="button" aria-label="Пошук" class="btn btn--icon header__search"><i class="bi bi-search"
+            aria-hidden="true"></i></button>
+        <a href="#" class="btn header__login"><i class="bi bi-person" aria-hidden="true"></i>Увійти</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- БАНЕР -->
+    <section class="hero">
+      <div class="hero__container container">
+        <div class="hero__content">
+          <p class="hero__eyebrow">Нові та вживані авто</p>
+          <h1 class="hero__title">Знайдіть авто, яке їде у ваш ритм</h1>
+          <p class="hero__text">Перевірені автомобілі в наявності, прозорі ціни та тест-драйв у зручний для вас день.</p>
+          <div class="hero__actions">
+            <a href="#" class="btn btn--primary btn--lg">Записатися на тест-драйв</a>
+            <a href="#" class="btn btn--outline btn--lg">Залишити заявку</a>
+          </div>
+        </div>
+        <img class="hero__image" src="image/hero.jpg" alt="Автомобіль у салоні AutoSalon" />
+      </div>
+    </section>
+
+    <!-- ЩО ВАС ЦІКАВИТЬ -->
+    <section class="section">
+      <div class="container">
+        <h2 class="section__title">Що вас цікавить?</h2>
+        <div class="interests">
+          <a href="#" class="interest">
+            <i class="bi bi-car-front interest__icon" aria-hidden="true"></i>
+            <span class="interest__title">Нові авто</span>
+            <span class="interest__text">Автомобілі з салону, 0 км пробігу</span>
+          </a>
+          <a href="#" class="interest">
+            <i class="bi bi-clock-history interest__icon" aria-hidden="true"></i>
+            <span class="interest__title">З пробігом</span>
+            <span class="interest__text">Перевірені вживані автомобілі</span>
+          </a>
+          <a href="#" class="interest">
+            <i class="bi bi-calendar-event interest__icon" aria-hidden="true"></i>
+            <span class="interest__title">Тест-драйв</span>
+            <span class="interest__text">Оберіть авто та зручний день</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ПОШУК -->
+    <section class="section">
+      <div class="container">
+        <form class="search" action="#">
+          <h2 class="search__title">Пошук авто</h2>
+          <div class="search__grid">
+            <label class="search__field">
+              <span class="search__label">Стан</span>
+              <select class="search__control" name="condition">
+                <option>Усі</option>
+                <option>Нові</option>
+                <option>З пробігом</option>
+              </select>
+            </label>
+            <label class="search__field">
+              <span class="search__label">Марка</span>
+              <select class="search__control" name="brand">
+                <option>Будь-яка</option>
+              </select>
+            </label>
+            <label class="search__field">
+              <span class="search__label">Модель</span>
+              <select class="search__control" name="model">
+                <option>Будь-яка</option>
+              </select>
+            </label>
+            <label class="search__field">
+              <span class="search__label">Ціна від, $</span>
+              <input class="search__control" type="number" name="price_from" placeholder="10 000" />
+            </label>
+            <label class="search__field">
+              <span class="search__label">Ціна до, $</span>
+              <input class="search__control" type="number" name="price_to" placeholder="60 000" />
+            </label>
+            <label class="search__field">
+              <span class="search__label">Пальне</span>
+              <select class="search__control" name="fuel">
+                <option>Будь-яке</option>
+                <option>Бензин</option>
+                <option>Дизель</option>
+                <option>Гібрид</option>
+                <option>Електро</option>
+              </select>
+            </label>
+          </div>
+          <button type="submit" class="btn btn--primary search__submit">Шукати</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- АВТО В НАЯВНОСТІ -->
+    <section class="section">
+      <div class="container">
+        <div class="section__head">
+          <h2 class="section__title">Авто в наявності</h2>
+          <a href="#" class="section__link">Дивитись усі →</a>
+        </div>
+
+        <div class="cars">
+          <article class="car-card">
+            <div class="car-card__photo">
+              <img class="car-card__img" src="image/car-1.jpg" alt="Toyota RAV4 2025" />
+              <span class="car-card__badge car-card__badge--new">Нове</span>
+            </div>
+            <div class="car-card__body">
+              <div class="car-card__top">
+                <h3 class="car-card__title">Toyota RAV4 2025</h3>
+                <button type="button" class="car-card__fav" aria-label="Додати в обране"><i class="bi bi-heart"
+                    aria-hidden="true"></i></button>
+              </div>
+              <p class="car-card__price">42 300 $</p>
+              <p class="car-card__specs">Гібрид · 2.5 л · Варіатор · 0 км</p>
+              <a href="#" class="btn btn--outline car-card__more">Детальніше</a>
+            </div>
+          </article>
+
+          <article class="car-card">
+            <div class="car-card__photo">
+              <img class="car-card__img" src="image/car-2.jpg" alt="Skoda Kodiaq 2026" />
+              <span class="car-card__badge car-card__badge--new">Нове</span>
+            </div>
+            <div class="car-card__body">
+              <div class="car-card__top">
+                <h3 class="car-card__title">Skoda Kodiaq 2026</h3>
+                <button type="button" class="car-card__fav" aria-label="Додати в обране"><i class="bi bi-heart"
+                    aria-hidden="true"></i></button>
+              </div>
+              <p class="car-card__price">50 558 $</p>
+              <p class="car-card__specs">Дизель · 2.0 л · Автомат · 0 км</p>
+              <a href="#" class="btn btn--outline car-card__more">Детальніше</a>
+            </div>
+          </article>
+
+          <article class="car-card">
+            <div class="car-card__photo">
+              <img class="car-card__img" src="image/car-3.jpg" alt="Toyota Camry 2019" />
+              <span class="car-card__badge car-card__badge--used">З пробігом</span>
+            </div>
+            <div class="car-card__body">
+              <div class="car-card__top">
+                <h3 class="car-card__title">Toyota Camry 2019</h3>
+                <button type="button" class="car-card__fav" aria-label="Додати в обране"><i class="bi bi-heart"
+                    aria-hidden="true"></i></button>
+              </div>
+              <p class="car-card__price">20 560 $</p>
+              <p class="car-card__specs">Бензин · 2.5 л · Автомат · 206 тис. км</p>
+              <a href="#" class="btn btn--outline car-card__more">Детальніше</a>
+            </div>
+          </article>
+
+          <article class="car-card">
+            <div class="car-card__photo">
+              <img class="car-card__img" src="image/car-4.jpg" alt="Toyota Land Cruiser Prado 2021" />
+              <span class="car-card__badge car-card__badge--used">З пробігом</span>
+            </div>
+            <div class="car-card__body">
+              <div class="car-card__top">
+                <h3 class="car-card__title">Toyota Land Cruiser Prado 2021</h3>
+                <button type="button" class="car-card__fav" aria-label="Додати в обране"><i class="bi bi-heart"
+                    aria-hidden="true"></i></button>
+              </div>
+              <p class="car-card__price">56 500 $</p>
+              <p class="car-card__specs">Дизель · 2.8 л · Автомат · 71 тис. км</p>
+              <a href="#" class="btn btn--outline car-card__more">Детальніше</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ТЕСТ-ДРАЙВ -->
+    <section class="section section--last">
+      <div class="container">
+        <div class="cta">
+          <div class="cta__content">
+            <h2 class="cta__title">Не впевнені? Спробуйте за кермом</h2>
+            <p class="cta__text">Запишіться на безкоштовний тест-драйв будь-якого авто з наявності.</p>
+          </div>
+          <a href="#" class="btn btn--primary btn--lg">Записатися</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ФУТЕР -->
+  <footer class="footer" id="contacts">
+    <div class="footer__container container">
+      <div class="footer__col">
+        <a href="index.html" class="logo footer__logo">Auto<span>Salon</span></a>
+        <p class="footer__text">Нові та вживані авто</p>
+      </div>
+      <div class="footer__col">
+        <h3 class="footer__title">Контакти</h3>
+        <p class="footer__text">м. Харків, просп. Науки, 14</p>
+        <p class="footer__text">+38 (057) 700-12-34</p>
+        <p class="footer__text">Пн–Сб 9:00–19:00</p>
+      </div>
+      <div class="footer__col">
+        <h3 class="footer__title">Розділи</h3>
+        <a href="#" class="footer__link">Каталог</a>
+        <a href="#" class="footer__link">Тест-драйв</a>
+        <a href="#" class="footer__link">Особистий кабінет</a>
+      </div>
+    </div>
+  </footer>
+</body>
+
+</html>
