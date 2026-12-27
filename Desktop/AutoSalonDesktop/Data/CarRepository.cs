@@ -14,7 +14,6 @@ namespace AutoSalonDesktop.Data
             this.database = database;
         }
 
-        // Усі авто з назвами марки, моделі, кольору й країни (JOIN довідників)
         public CarCollection LoadAll()
         {
             DataTable table = database.ExecuteQuery(

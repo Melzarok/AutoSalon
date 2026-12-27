@@ -1,0 +1,10 @@
+<label class="field">
+  <span class="field__label">{{label}}</span>
+  <select class="field__control {{#if error}}field__control--error{{/if}}" name="{{name}}">
+    <option value="">Виберіть</option>
+    {{#each options}}
+    <option value="{{value}}" {{#if (eq value ../selected)}}selected{{/if}}>{{text}}</option>
+    {{/each}}
+  </select>
+  <span class="field__error">{{error}}</span>
+</label>

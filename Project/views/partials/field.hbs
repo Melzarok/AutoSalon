@@ -1,0 +1,6 @@
+<label class="field">
+  <span class="field__label">{{label}}</span>
+  <input class="field__control {{#if error}}field__control--error{{/if}}" type="{{type}}" name="{{name}}" value="{{value}}"
+    placeholder="{{placeholder}}" autocomplete="{{autocomplete}}" {{#if list}}list="{{list}}"{{/if}} />
+  <span class="field__error">{{error}}</span>
+</label>

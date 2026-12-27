@@ -4,13 +4,11 @@ using AutoSalonDesktop.Models;
 
 namespace AutoSalonDesktop.Collections
 {
-    // Загальна колекція для будь-яких сутностей (T — Car, Client, Sale...)
     public class EntityCollection<T> where T : EntityBase
     {
-        // Сам список закритий: змінювати його можна лише через методи нижче
         private readonly List<T> items = new List<T>();
 
-        // Подія: колекція змінилася (форма підписується й оновлює таблицю)
+        // на неї підписуються форми, щоб оновити таблицю
         public event EventHandler Changed;
 
         public int Count => items.Count;
@@ -44,13 +42,12 @@ namespace AutoSalonDesktop.Collections
             return null;
         }
 
-        // Тільки для читання: зовні не можна додати чи видалити елемент в обхід Add/Remove
+        // щоб список не міняли в обхід Add і Remove
         public IReadOnlyList<T> GetAll()
         {
             return items.AsReadOnly();
         }
 
-        // Пошук за умовою — для нащадків (CarCollection, ClientCollection...)
         protected List<T> FindAll(Predicate<T> condition)
         {
             return items.FindAll(condition);

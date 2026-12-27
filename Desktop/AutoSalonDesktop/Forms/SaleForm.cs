@@ -7,7 +7,6 @@ using AutoSalonDesktop.Models;
 
 namespace AutoSalonDesktop.Forms
 {
-    // Оформлення продажу: авто в наявності + клієнт з паспортом
     public class SaleForm : Form
     {
         private readonly SaleRepository saleRepository;
@@ -99,7 +98,6 @@ namespace AutoSalonDesktop.Forms
 
         private void FillLists(CarCollection cars, ClientCollection clients)
         {
-            // У ComboBox кладемо самі об'єкти; показується їхній ToString() -> DisplayName
             foreach (Car car in cars.GetAvailable())
                 cmbCar.Items.Add(car);
             foreach (Client client in clients.GetWithPassport())
@@ -112,7 +110,6 @@ namespace AutoSalonDesktop.Forms
             }
         }
 
-        // Обрали авто — підставляємо його ціну (менеджер може змінити, наприклад знижка)
         private void CmbCar_SelectedIndexChanged(object sender, EventArgs e)
         {
             Car car = cmbCar.SelectedItem as Car;
@@ -130,7 +127,6 @@ namespace AutoSalonDesktop.Forms
                 return;
             }
 
-            // Доставка можлива лише за адресою клієнта
             if (chkDelivery.Checked && string.IsNullOrWhiteSpace(client.Address))
             {
                 lblError.Text = "Для доставки в картці клієнта має бути вказана адреса.";
@@ -141,7 +137,7 @@ namespace AutoSalonDesktop.Forms
             {
                 CarId = car.Id,
                 ClientId = client.Id,
-                ManagerId = manager.Id,   // продаж оформлює той, хто увійшов
+                ManagerId = manager.Id,
                 Date = dtpDate.Value.Date,
                 Delivery = chkDelivery.Checked,
                 Method = cmbMethod.SelectedIndex == 1 ? PaymentMethod.Cash : PaymentMethod.Transfer,

@@ -1,0 +1,15 @@
+<section class="section section--last">
+  <form class="form" action="/register" method="post" data-validate novalidate>
+    <h1 class="form__title">Реєстрація</h1>
+    {{> field name="last_name" label="Прізвище" type="text" value=values.last_name error=errors.last_name autocomplete="family-name"}}
+    {{> field name="first_name" label="Ім'я" type="text" value=values.first_name error=errors.first_name autocomplete="given-name"}}
+    {{> field name="phone" label="Телефон" type="tel" value=values.phone error=errors.phone placeholder="+380501112233" autocomplete="tel"}}
+    {{> field name="email" label="Email" type="email" value=values.email error=errors.email placeholder="name@gmail.com" autocomplete="email"}}
+    {{> field name="password" label="Пароль, від 8 символів, літери й цифри" type="password" error=errors.password autocomplete="new-password"}}
+    {{> field name="password_repeat" label="Повторіть пароль" type="password" error=errors.password_repeat autocomplete="new-password"}}
+    <button type="submit" class="btn btn--primary btn--lg">Зареєструватися</button>
+    <p class="form__note">Уже є обліковий запис? <a href="/login">Увійти</a></p>
+  </form>
+</section>
+
+<script src="/js/validation.js"></script>

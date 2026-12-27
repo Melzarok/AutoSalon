@@ -1,0 +1,36 @@
+<section class="section section--last">
+  <div class="container">
+    {{> adminNav}}
+    <div class="section__head">
+      <h1 class="section__title">Марки й моделі</h1>
+      <a href="/admin/models/new" class="btn btn--primary">Додати модель</a>
+    </div>
+
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Фото</th>
+            <th>Модель</th>
+            <th>Опис</th>
+            <th>Кольори</th>
+            <th>Авто</th>
+            <th>Дії</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{#each models}}
+          <tr>
+            <td>{{#if photo}}<img class="table__photo" src="{{photo}}" alt="{{name_brand}} {{name_model}}" />{{else}}немає{{/if}}</td>
+            <td>{{name_brand}} {{name_model}}</td>
+            <td>{{description}}</td>
+            <td>{{colors}}</td>
+            <td>{{cars}}</td>
+            <td><a href="/admin/models/{{id_model}}">Змінити</a></td>
+          </tr>
+          {{/each}}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>

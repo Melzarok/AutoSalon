@@ -1,0 +1,57 @@
+<section class="section section--last">
+  <div class="container">
+    {{> adminNav}}
+    <div class="section__head">
+      <h1 class="section__title">Авто на продаж</h1>
+      <a href="/admin/cars/new" class="btn btn--primary">Додати авто</a>
+    </div>
+
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>№</th>
+            <th>Авто</th>
+            <th>Колір</th>
+            <th>Рік</th>
+            <th>Ціна, ₴</th>
+            <th>Пробіг, км</th>
+            <th>Статус</th>
+            <th>Заявки</th>
+            <th>Дії</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{#each cars}}
+          <tr>
+            <td>{{id_car}}</td>
+            <td>{{name_brand}} {{name_model}}</td>
+            <td>{{name_color}}</td>
+            <td>{{year_made}}</td>
+            <td>{{price}}</td>
+            <td>{{mileage}}</td>
+            <td><span class="status status--{{status}}">{{statusText}}</span></td>
+            <td>{{requests}}</td>
+            <td>
+              {{#unless isSold}}
+              <div class="table__actions">
+                <a href="/admin/cars/{{id_car}}">Змінити</a>
+                {{#if canDelete}}
+                <form action="/admin/cars/{{id_car}}/delete" method="post"
+                  data-confirm="Видалити {{name_brand}} {{name_model}} (№{{id_car}})?">
+                  <button type="submit" class="table__delete">Видалити</button>
+                </form>
+                {{/if}}
+              </div>
+              {{/unless}}
+            </td>
+          </tr>
+          {{/each}}
+        </tbody>
+      </table>
+    </div>
+    <p class="form__note">Продані авто змінювати не можна. Авто із заявками не можна видалити.</p>
+  </div>
+</section>
+
+<script src="/js/admin.js"></script>

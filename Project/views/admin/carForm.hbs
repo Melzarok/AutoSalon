@@ -1,0 +1,51 @@
+<section class="section section--last">
+  <form class="form form--wide car-form" action="{{action}}" method="post" novalidate>
+    <h1 class="form__title">{{title}}</h1>
+
+    <div class="form__grid">
+      {{> selectField name="id_model" label="Модель" options=models selected=values.id_model error=errors.id_model}}
+      <label class="field">
+        <span class="field__label">Колір</span>
+        <select class="field__control {{#if errors.id_color}}field__control--error{{/if}}" name="id_color">
+          <option value="">Виберіть</option>
+          {{#each colors}}
+          <option value="{{id_color}}" data-models="{{models}}" {{#if (eq id_color ../values.id_color)}}selected{{/if}}>{{name}}</option>
+          {{/each}}
+        </select>
+        <span class="field__error">{{errors.id_color}}</span>
+      </label>
+      {{> field name="name_country" label="Країна-виробник" type="text" value=values.name_country error=errors.name_country list="countries"}}
+      {{> field name="year_made" label="Рік випуску" type="number" value=values.year_made error=errors.year_made}}
+      {{> field name="price" label="Ціна, ₴" type="number" value=values.price error=errors.price}}
+      {{> selectField name="condition" label="Стан" options=options.conditions selected=values.condition error=errors.condition}}
+      {{> field name="mileage" label="Пробіг, км" type="number" value=values.mileage error=errors.mileage}}
+      {{> selectField name="status" label="Наявність" options=options.statuses selected=values.status error=errors.status}}
+      {{> field name="arrival_date" label="Дата надходження" type="date" value=values.arrival_date error=errors.arrival_date}}
+    </div>
+
+    <h2 class="form__subtitle">Технічні дані</h2>
+    <div class="form__grid">
+      {{> selectField name="body_type" label="Кузов" options=options.bodyTypes selected=values.body_type error=errors.body_type}}
+      {{> field name="doors" label="Двері" type="number" value=values.doors error=errors.doors}}
+      {{> field name="seats" label="Місця" type="number" value=values.seats error=errors.seats}}
+      {{> selectField name="engine_type" label="Двигун" options=options.engineTypes selected=values.engine_type error=errors.engine_type}}
+      {{> selectField name="engine_position" label="Розташування двигуна" options=options.enginePositions selected=values.engine_position error=errors.engine_position}}
+      {{> field name="engine_volume" label="Об'єм, л (для електро порожньо)" type="number" value=values.engine_volume error=errors.engine_volume}}
+      {{> field name="engine_power" label="Потужність, к.с." type="number" value=values.engine_power error=errors.engine_power}}
+    </div>
+
+    <datalist id="countries">
+      {{#each countries}}
+      <option value="{{name}}"></option>
+      {{/each}}
+    </datalist>
+
+    <div class="form__choices">
+      <button type="submit" class="btn btn--primary">Зберегти</button>
+      <a href="/admin/cars" class="btn btn--outline">Скасувати</a>
+    </div>
+    <p class="form__note">Немає потрібної моделі або кольору? Додайте їх на сторінці <a href="/admin/models">Марки й моделі</a>.</p>
+  </form>
+</section>
+
+<script src="/js/admin.js"></script>

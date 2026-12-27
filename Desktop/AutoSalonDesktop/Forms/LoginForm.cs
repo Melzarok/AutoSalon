@@ -6,7 +6,6 @@ using AutoSalonDesktop.Models;
 
 namespace AutoSalonDesktop.Forms
 {
-    // Вікно входу співробітника. Після успішного входу в LoggedUser — користувач
     public class LoginForm : Form
     {
         private readonly UserRepository userRepository;
@@ -49,8 +48,8 @@ namespace AutoSalonDesktop.Forms
             group.Controls.AddRange(new Control[] { lblLogin, txtLogin, lblPassword, txtPassword, lblError });
 
             Button btnLogin = new Button { Text = "Увійти", Location = new Point(228, 170), Size = new Size(100, 30) };
-            btnLogin.Click += BtnLogin_Click;   // підписка на подію натискання
-            AcceptButton = btnLogin;            // Enter = натиснути «Увійти»
+            btnLogin.Click += BtnLogin_Click;
+            AcceptButton = btnLogin;
 
             Controls.Add(group);
             Controls.Add(btnLogin);
@@ -76,7 +75,7 @@ namespace AutoSalonDesktop.Forms
                 }
 
                 LoggedUser = user;
-                DialogResult = DialogResult.OK;   // форма закривається і повертає OK
+                DialogResult = DialogResult.OK;
             }
             catch (Exception ex)
             {

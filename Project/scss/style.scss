@@ -1,14 +1,12 @@
 $font-family: 'Manrope', sans-serif;
 
-
-$color-bg: #FFFFFF; // фон страницы
-$color-bg-section: #F6F5F3; // фон секций и карточек
-$color-text: #222831; // основной текст
-$color-text-muted: #4A4F57; // второстепенный текст: подписи, характеристики
-$color-accent: #F97316; // фон главных кнопок
-$color-accent-dark: #C2560C; // цены, ссылки, «Salon» в логотипе
-$color-border: #ECEAE6; // рамки и разделители
-
+$color-bg: #FFFFFF;
+$color-bg-section: #F6F5F3;
+$color-text: #222831;
+$color-text-muted: #4A4F57;
+$color-accent: #F97316; // кнопки
+$color-accent-dark: #C2560C; // ціни, посилання
+$color-border: #ECEAE6;
 
 $space-8: 8px;
 $space-12: 12px;
@@ -18,24 +16,18 @@ $space-24: 24px;
 $space-40: 40px;
 $space-48: 48px;
 
+$container: 1200px;
+$control-h: 44px;
+$radius-sm: 10px;
+$radius-md: 16px;
 
-$container: 1200px; // максимальная ширина контента
-$control-h: 44px; // высота кнопок и полей
-$radius-sm: 10px; // кнопки, поля
-$radius-md: 16px; // карточки, форма
+$transition: 0.5s ease;
 
-
-$transition: 0.5s ease; // плавная смена свойств при наведении
-
-
-
-// ширина елемента включає padding і border — інакше width: 100% вилазить за межі
 *,
 *::before,
 *::after {
     box-sizing: border-box;
 }
-
 
 body {
     font-family: $font-family;
@@ -44,14 +36,11 @@ body {
     background-color: $color-bg;
 }
 
-
 .container {
-    max-width: $container + $space-24 * 2; // 1200px контенту + бокові відступи (border-box)
+    max-width: $container + $space-24 * 2;
     margin: 0 auto;
     padding: 0 $space-24;
 }
-
-
 
 .btn {
     display: inline-flex;
@@ -77,7 +66,6 @@ body {
         outline-offset: 2px;
     }
 
-
     &--primary {
         background-color: $color-accent;
         color: $color-text;
@@ -87,7 +75,6 @@ body {
         }
     }
 
-
     &--outline {
         border-color: $color-text;
 
@@ -96,7 +83,6 @@ body {
         }
     }
 
-
     &--lg {
         height: 52px;
         padding: 0 28px;
@@ -104,14 +90,11 @@ body {
         font-size: 16px;
     }
 
-
     &--icon {
         width: $control-h;
         padding: 0;
     }
 }
-
-
 
 .logo {
     font-weight: 800;
@@ -125,7 +108,6 @@ body {
     }
 }
 
-
 .header {
     background-color: $color-bg;
     padding: $space-16 0;
@@ -133,30 +115,18 @@ body {
     position: sticky;
     top: 0;
     z-index: 10;
+    transition: transform $transition;
+
+    // клас додає js/header.js
+    &--hidden {
+        transform: translateY(-100%);
+    }
 
     &__container {
         display: flex;
         align-items: center;
         gap: $space-24;
         flex-wrap: wrap;
-    }
-
-    &__nav {
-        display: flex;
-        flex-wrap: wrap;
-        gap: $space-24;
-
-        a {
-            font-size: 15px;
-            font-weight: 500;
-            color: $color-text;
-            text-decoration: none;
-            transition: color $transition;
-
-            &:hover {
-                color: $color-accent-dark;
-            }
-        }
     }
 
     &__actions {
@@ -166,17 +136,41 @@ body {
         margin-left: auto;
     }
 
-
     &__search {
         background-color: $color-bg;
         border: 1px solid $color-border;
-        font-size: 16px; // размер иконки
+        font-size: 16px;
+        position: relative;
 
         &:hover {
             background-color: $color-bg-section;
         }
     }
 
+    &__count {
+        position: absolute;
+        top: -6px;
+        right: -6px;
+        min-width: 20px;
+        padding: 4px 5px;
+        border-radius: 999px;
+        background-color: $color-accent;
+        font-size: 11px;
+        font-weight: 700;
+        text-align: center;
+
+        &[hidden] {
+            display: none;
+        }
+    }
+
+    &__login-text {
+        max-width: 140px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        line-height: 1.4;
+    }
 
     &__login {
         border: 2px solid #EA580C;
@@ -193,8 +187,261 @@ body {
     }
 }
 
+// Годинник на головній
 
-// ---------- Секції ----------
+.clock {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: $space-8 $space-24;
+    margin-top: $space-24;
+    padding: $space-16 $space-24;
+    border-radius: $radius-md;
+    background-color: $color-bg-section;
+
+    &__time {
+        min-width: 110px;
+        font-size: 24px;
+        font-weight: 800;
+        font-variant-numeric: tabular-nums;
+    }
+
+    &__date {
+        color: $color-text-muted;
+    }
+
+    &__status {
+        margin-left: auto;
+        font-weight: 700;
+        color: $color-text-muted;
+
+        &--open {
+            color: #166534;
+        }
+    }
+}
+
+// Меню
+
+.menu {
+    display: flex;
+    gap: $space-24;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    &__item {
+        position: relative;
+    }
+
+    &__link {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        min-height: $control-h;
+        font-size: 15px;
+        font-weight: 500;
+        color: $color-text;
+        text-decoration: none;
+        transition: color $transition;
+
+        &:hover {
+            color: $color-accent-dark;
+        }
+    }
+
+    &__arrow {
+        font-size: 11px;
+        transition: transform $transition;
+    }
+
+    // відкривається при наведенні або через Tab
+    &__sub {
+        position: absolute;
+        top: 100%;
+        left: -$space-16;
+        min-width: 200px;
+        margin: 0;
+        padding: $space-8;
+        list-style: none;
+        border: 1px solid $color-border;
+        border-radius: $radius-md;
+        background-color: $color-bg;
+        box-shadow: 0 12px 32px rgba(34, 40, 49, 0.12);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY($space-8);
+        transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+    }
+
+    &__item--parent:hover &__sub,
+    &__item--parent:focus-within &__sub {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+    &__item--parent:hover &__arrow,
+    &__item--parent:focus-within &__arrow {
+        transform: rotate(180deg);
+    }
+
+    &__sublink {
+        display: block;
+        padding: $space-12;
+        border-radius: $radius-sm;
+        font-size: 15px;
+        color: $color-text;
+        text-decoration: none;
+        transition: background-color 0.25s ease, color 0.25s ease;
+
+        &:hover {
+            background-color: $color-bg-section;
+            color: $color-accent-dark;
+        }
+    }
+}
+
+// Бургер (телефон і планшет)
+
+.burger {
+    display: none;
+    position: relative;
+    width: $control-h;
+    height: $control-h;
+    cursor: pointer;
+
+    &__input {
+        position: absolute;
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    // три смужки: сам span, ::before і ::after
+    &__line,
+    &__line::before,
+    &__line::after {
+        position: absolute;
+        left: 0;
+        width: 24px;
+        height: 2px;
+        border-radius: 2px;
+        background-color: $color-text;
+        transition: transform 0.25s ease, top 0.25s ease, background-color 0.25s ease;
+    }
+
+    &__line {
+        top: 21px;
+        left: 10px;
+    }
+
+    &__line::before,
+    &__line::after {
+        content: '';
+    }
+
+    &__line::before {
+        top: -8px;
+    }
+
+    &__line::after {
+        top: 8px;
+    }
+
+    &__input:checked + & &__line {
+        background-color: transparent;
+    }
+
+    &__input:checked + & &__line::before {
+        top: 0;
+        transform: rotate(45deg);
+    }
+
+    &__input:checked + & &__line::after {
+        top: 0;
+        transform: rotate(-45deg);
+    }
+
+    &__input:focus-visible + & {
+        outline: 2px solid $color-accent-dark;
+        border-radius: $radius-sm;
+    }
+}
+
+@media (max-width: 960px) {
+    .header__container {
+        gap: $space-12;
+    }
+
+    .burger {
+        display: block;
+        order: 3;
+    }
+
+    .header__nav {
+        display: none;
+        order: 4;
+        flex-basis: 100%;
+        max-height: calc(100vh - 100px);
+        overflow-y: auto;
+    }
+
+    .burger__input:checked ~ .header__nav {
+        display: block;
+    }
+
+    .menu {
+        flex-direction: column;
+        gap: 0;
+
+        &__link {
+            border-top: 1px solid $color-border;
+        }
+
+        &__arrow {
+            display: none;
+        }
+
+        // на телефоні підменю завжди відкрите
+        &__sub {
+            position: static;
+            display: flex;
+            flex-wrap: wrap;
+            padding: 0 0 $space-12;
+            border: none;
+            box-shadow: none;
+            opacity: 1;
+            visibility: visible;
+            transform: none;
+        }
+    }
+}
+
+@media (max-width: 480px) {
+    .header__container {
+        gap: $space-8;
+    }
+
+    .header__actions {
+        gap: $space-8;
+    }
+
+    // пошук є на головній і в каталозі, тут його ховаємо
+    .header__search--main {
+        display: none;
+    }
+
+    .header__login {
+        width: $control-h;
+        padding: 0;
+    }
+
+    .header__login-text {
+        display: none;
+    }
+}
+
+// Секції
 
 .section {
     padding-top: $space-48;
@@ -234,9 +481,7 @@ body {
     }
 }
 
-
-
-// ---------- Банер ----------
+// Банер
 
 .hero {
     background-color: $color-bg-section;
@@ -292,13 +537,11 @@ body {
         height: 360px;
         object-fit: cover;
         border-radius: 20px;
-        background-color: #E6E3DE; // видно, поки фото не завантажилось
+        background-color: #E6E3DE;
     }
 }
 
-
-
-// ---------- Що вас цікавить ----------
+// Що вас цікавить
 
 .interests {
     display: grid;
@@ -337,9 +580,7 @@ body {
     }
 }
 
-
-
-// ---------- Пошук ----------
+// Пошук
 
 .search {
     display: flex;
@@ -390,15 +631,18 @@ body {
         }
     }
 
+    &__actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: $space-12;
+    }
+
     &__submit {
-        align-self: flex-start;
         min-width: 180px;
     }
 }
 
-
-
-// ---------- Картки авто ----------
+// Картки авто
 
 .cars {
     display: grid;
@@ -427,6 +671,15 @@ body {
         object-fit: cover;
     }
 
+    &__nophoto {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 100%;
+        font-size: 48px;
+        color: $color-text-muted;
+    }
+
     &__badge {
         position: absolute;
         top: $space-12;
@@ -448,7 +701,7 @@ body {
     }
 
     &__body {
-        flex: 1; // тягнемо тіло на всю висоту, щоб кнопки стояли на одному рівні
+        flex: 1; // щоб кнопки стояли на одному рівні
         display: flex;
         flex-direction: column;
         gap: $space-8;
@@ -472,17 +725,11 @@ body {
         flex-shrink: 0;
         width: $control-h;
         height: $control-h;
-        margin: -$space-12 (-$space-12) 0 0; // зона натискання 44px, але іконка стоїть у куті
+        margin: (-$space-12) (-$space-12) 0 0;
         border: none;
         background: none;
-        color: $color-text;
         font-size: 16px;
         cursor: pointer;
-        transition: color $transition;
-
-        &:hover {
-            color: $color-accent-dark;
-        }
     }
 
     &__price {
@@ -498,15 +745,20 @@ body {
         color: $color-text-muted;
     }
 
+    &__expected {
+        margin: 0;
+        font-size: 13px;
+        font-weight: 700;
+        color: #1E3A8A;
+    }
+
     &__more {
         margin-top: auto;
         width: 100%;
     }
 }
 
-
-
-// ---------- Тест-драйв ----------
+// Тест-драйв
 
 .cta {
     display: flex;
@@ -532,9 +784,7 @@ body {
     }
 }
 
-
-
-// ---------- Футер ----------
+// Футер
 
 .footer {
     padding: $space-40 0;
@@ -578,5 +828,507 @@ body {
         &:hover {
             color: #9A4409;
         }
+    }
+}
+
+// Каталог
+
+.catalog__count {
+    margin: $space-24 0 $space-16;
+    font-size: 15px;
+    color: $color-text-muted;
+}
+
+// Сердечко «Обране»
+
+.fav {
+    color: $color-text;
+    transition: color $transition;
+
+    &:hover,
+    &[aria-pressed="true"] {
+        color: $color-accent-dark;
+    }
+}
+
+// Сторінка авто
+
+.car {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-40;
+    margin: $space-20 0 $space-40;
+
+    &__photo {
+        position: relative;
+        flex: 1 1 420px;
+        height: 400px;
+        overflow: hidden;
+        border-radius: 20px;
+        background-color: #E6E3DE;
+    }
+
+    &__img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    &__info {
+        flex: 1 1 420px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: $space-16;
+    }
+
+    &__title {
+        margin: 0;
+        font-size: 40px;
+        font-weight: 800;
+        line-height: 1.1;
+        letter-spacing: -1px;
+    }
+
+    &__status {
+        margin: 0;
+        font-size: 15px;
+        font-weight: 700;
+        color: #166534;
+
+        &--expected {
+            color: #1E3A8A;
+        }
+    }
+
+    &__price {
+        margin: 0;
+        font-size: 32px;
+        font-weight: 800;
+        color: $color-accent-dark;
+    }
+
+    &__text {
+        margin: 0;
+        line-height: 1.6;
+        color: $color-text-muted;
+    }
+
+    &__actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: $space-12;
+
+        .btn--icon {
+            width: 52px;
+            padding: 0;
+        }
+    }
+}
+
+.specs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    column-gap: $space-40;
+    margin: 0;
+
+    &__row {
+        display: flex;
+        justify-content: space-between;
+        gap: $space-16;
+        padding: $space-12 0;
+        border-bottom: 1px solid $color-border;
+    }
+
+    &__label {
+        color: $color-text-muted;
+    }
+
+    &__value {
+        margin: 0;
+        font-weight: 700;
+        text-align: right;
+    }
+}
+
+// Форми
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: $space-12;
+    width: min(480px, 100% - 48px);
+    margin: 0 auto;
+    padding: $space-24;
+    border: 1px solid $color-border;
+    border-radius: $radius-md;
+
+    &__title {
+        margin: 0;
+        font-size: 28px;
+        font-weight: 800;
+    }
+
+    &__error {
+        margin: 0;
+        padding: $space-12;
+        border-radius: $radius-sm;
+        background-color: #FEE2E2;
+        color: #991B1B;
+    }
+
+    &__note {
+        margin: 0;
+        font-size: 14px;
+        color: $color-text-muted;
+
+        a {
+            color: $color-accent-dark;
+        }
+    }
+
+    &--wide {
+        width: min(960px, 100% - 48px);
+    }
+
+    &__grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: $space-12 $space-16;
+    }
+
+    &__subtitle {
+        margin: 0;
+        font-size: 18px;
+        font-weight: 700;
+    }
+
+    &__photo {
+        width: 200px;
+        height: 130px;
+        border-radius: $radius-sm;
+        object-fit: cover;
+    }
+
+    &__file {
+        font-family: inherit;
+        font-size: 14px;
+    }
+
+    &--login .field__error:empty {
+        display: none;
+    }
+
+    &__remember {
+        margin: $space-8 0;
+    }
+
+    &__choices {
+        display: flex;
+        flex-wrap: wrap;
+        gap: $space-20;
+    }
+}
+
+.choice {
+    display: flex;
+    align-items: center;
+    gap: $space-8;
+    min-height: $control-h;
+    cursor: pointer;
+
+    input {
+        width: 18px;
+        height: 18px;
+        accent-color: $color-accent-dark;
+    }
+
+    &--small {
+        align-self: flex-start;
+        min-height: 24px;
+        font-size: 14px;
+        color: $color-text-muted;
+    }
+
+    // свій чекбокс: стандартному не можна змінити border-radius
+    input[type="checkbox"] {
+        flex-shrink: 0;
+        display: grid;
+        place-content: center;
+        width: 16px;
+        height: 16px;
+        margin: 0;
+        border: 1.5px solid #8A8F98;
+        border-radius: 5px;
+        background-color: $color-bg;
+        appearance: none;
+        cursor: pointer;
+        transition: background-color 0.2s ease, border-color 0.2s ease;
+
+        &::before {
+            content: '';
+            width: 4px;
+            height: 8px;
+            margin-top: -2px;
+            border: solid #FFFFFF;
+            border-width: 0 2px 2px 0;
+            transform: rotate(45deg) scale(0);
+            transition: transform 0.2s ease;
+        }
+
+        &:checked {
+            border-color: $color-accent-dark;
+            background-color: $color-accent-dark;
+        }
+
+        &:checked::before {
+            transform: rotate(45deg) scale(1);
+        }
+
+        &:focus-visible {
+            outline: 2px solid $color-accent-dark;
+            outline-offset: 2px;
+        }
+    }
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    &[hidden] {
+        display: none;
+    }
+
+    &__label {
+        font-size: 13px;
+        font-weight: 500;
+        color: $color-text-muted;
+    }
+
+    &__control {
+        width: 100%;
+        height: $control-h;
+        padding: 0 $space-12;
+        border: 1px solid #DAD7D1;
+        border-radius: $radius-sm;
+        background-color: $color-bg;
+        color: $color-text;
+        font-family: inherit;
+        font-size: 15px;
+        transition: border-color $transition;
+
+        &:focus {
+            outline: none;
+            border-color: $color-accent-dark;
+        }
+
+        &--area {
+            height: auto;
+            padding: $space-12;
+            resize: vertical;
+        }
+
+        &--error {
+            border-color: #B91C1C;
+        }
+    }
+
+    // місце під помилку, щоб форма не стрибала
+    &__error {
+        min-height: 18px;
+        font-size: 13px;
+        color: #B91C1C;
+    }
+}
+
+.message {
+    margin-top: $space-24;
+    margin-bottom: 0;
+    color: #166534;
+    font-weight: 700;
+
+    &--error {
+        color: #B91C1C;
+    }
+}
+
+// Кабінет і адмін-панель
+
+.profile {
+    margin-bottom: $space-40;
+    padding: $space-24;
+    border-radius: $radius-md;
+    background-color: $color-bg-section;
+
+    &__name {
+        margin: 0 0 $space-8;
+        font-size: 20px;
+        font-weight: 700;
+    }
+
+    &__text {
+        margin: 0;
+        line-height: 1.6;
+        color: $color-text-muted;
+    }
+}
+
+// на телефоні прокручується таблиця, а не сторінка
+.table-wrap {
+    overflow-x: auto;
+    border: 1px solid $color-border;
+    border-radius: $radius-md;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+
+    th,
+    td {
+        padding: $space-12 $space-16;
+        border-bottom: 1px solid $color-border;
+        text-align: left;
+        vertical-align: top;
+    }
+
+    th {
+        background-color: $color-bg-section;
+        color: $color-text-muted;
+        white-space: nowrap;
+    }
+
+    tr:last-child td {
+        border-bottom: none;
+    }
+
+    a {
+        color: $color-accent-dark;
+        font-weight: 700;
+    }
+
+    &__actions {
+        display: flex;
+        gap: $space-16;
+    }
+
+    &__delete {
+        padding: 0;
+        border: none;
+        background: none;
+        color: #B91C1C;
+        font: inherit;
+        font-weight: 700;
+        text-decoration: underline;
+        cursor: pointer;
+    }
+
+    &__photo {
+        display: block;
+        width: 96px;
+        height: 64px;
+        border-radius: $radius-sm;
+        object-fit: cover;
+    }
+}
+
+.tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-8;
+    margin-bottom: $space-24;
+
+    &__link {
+        padding: $space-12 $space-16;
+        border: 1px solid $color-border;
+        border-radius: $radius-sm;
+        color: $color-text;
+        font-size: 15px;
+        font-weight: 700;
+        text-decoration: none;
+        transition: border-color $transition;
+
+        &:hover {
+            border-color: $color-accent-dark;
+        }
+
+        &--active {
+            border-color: $color-text;
+            background-color: $color-text;
+            color: $color-bg;
+        }
+    }
+}
+
+.status {
+    display: inline-block;
+    padding: 5px $space-12;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+
+    &--new {
+        background-color: #FFE7D4;
+        color: #7C2D12;
+    }
+
+    &--in_progress,
+    &--expected {
+        background-color: #DBEAFE;
+        color: #1E3A8A;
+    }
+
+    &--done,
+    &--in_stock {
+        background-color: #DCFCE7;
+        color: #166534;
+    }
+
+    &--rejected,
+    &--sold {
+        background-color: $color-border;
+        color: $color-text-muted;
+    }
+}
+
+.status-form {
+    display: flex;
+    gap: $space-8;
+
+    .field__control {
+        min-width: 130px;
+    }
+}
+
+// Сторінка помилки
+
+.error-page {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: $space-16;
+    text-align: center;
+
+    &__code {
+        margin: 0;
+        font-size: 72px;
+        font-weight: 800;
+        color: $color-accent-dark;
+    }
+
+    &__title {
+        margin: 0;
+        font-size: 28px;
+        font-weight: 800;
+    }
+
+    &__text {
+        margin: 0;
+        color: $color-text-muted;
     }
 }

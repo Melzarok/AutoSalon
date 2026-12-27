@@ -1,0 +1,25 @@
+<article class="car-card">
+  <div class="car-card__photo">
+    {{#if photo}}
+    <img class="car-card__img" src="{{photo}}" alt="{{title}}" />
+    {{else}}
+    <i class="bi bi-car-front car-card__nophoto" aria-hidden="true"></i>
+    {{/if}}
+    <span class="car-card__badge car-card__badge--{{badgeClass}}">{{badge}}</span>
+  </div>
+  <div class="car-card__body">
+    <div class="car-card__top">
+      <h3 class="car-card__title">{{title}}</h3>
+      <button type="button" class="fav car-card__fav" data-id="{{id}}" aria-label="Обране"
+        aria-pressed="{{#if (includes @root.favorites id)}}true{{else}}false{{/if}}">
+        <i class="bi {{#if (includes @root.favorites id)}}bi-heart-fill{{else}}bi-heart{{/if}}" aria-hidden="true"></i>
+      </button>
+    </div>
+    <p class="car-card__price">{{price}}</p>
+    <p class="car-card__specs">{{specs}}</p>
+    {{#if isExpected}}
+    <p class="car-card__expected">{{statusText}}</p>
+    {{/if}}
+    <a href="/catalog/{{id}}" class="btn btn--outline car-card__more">Детальніше</a>
+  </div>
+</article>

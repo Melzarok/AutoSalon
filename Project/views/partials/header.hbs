@@ -1,0 +1,45 @@
+<header class="header">
+  <div class="header__container container">
+    <a href="/" class="logo">Auto<span>Salon</span></a>
+
+    {{!-- бургер без JS, на чекбоксі --}}
+    <input type="checkbox" id="menu-toggle" class="burger__input" aria-label="Відкрити меню" />
+    <label for="menu-toggle" class="burger"><span class="burger__line"></span></label>
+
+    <nav class="header__nav">
+      <ul class="menu">
+        <li class="menu__item menu__item--parent">
+          <a href="/catalog" class="menu__link">Каталог<i class="bi bi-chevron-down menu__arrow" aria-hidden="true"></i></a>
+          <ul class="menu__sub">
+            <li><a href="/catalog" class="menu__sublink">Усі авто</a></li>
+            {{#each menuBrands}}
+            <li><a href="/catalog?brand={{name}}" class="menu__sublink">{{name}}</a></li>
+            {{/each}}
+          </ul>
+        </li>
+        <li class="menu__item"><a href="/catalog?condition=new" class="menu__link">Нові авто</a></li>
+        <li class="menu__item"><a href="/catalog?condition=used" class="menu__link">З пробігом</a></li>
+        <li class="menu__item"><a href="/request?type=test_drive" class="menu__link">Тест-драйв</a></li>
+        <li class="menu__item"><a href="#contacts" class="menu__link">Контакти</a></li>
+      </ul>
+    </nav>
+
+    <div class="header__actions">
+      <a href="/#search" aria-label="Пошук" class="btn btn--icon header__search header__search--main"><i class="bi bi-search"
+          aria-hidden="true"></i></a>
+      <a href="/favorites" aria-label="Обране" class="btn btn--icon header__search"><i class="bi bi-heart"
+          aria-hidden="true"></i><span class="header__count" {{#unless favorites.length}}hidden{{/unless}}>{{favorites.length}}</span></a>
+      {{#if user}}
+      <a href="{{#if isAdmin}}/admin{{else}}/cabinet{{/if}}" class="btn header__login"><i class="bi bi-person"
+          aria-hidden="true"></i><span class="header__login-text">{{user.name}}</span></a>
+      <form action="/logout" method="post">
+        <button type="submit" class="btn btn--icon header__search" aria-label="Вийти" title="Вийти"><i
+            class="bi bi-box-arrow-right" aria-hidden="true"></i></button>
+      </form>
+      {{else}}
+      <a href="/login" class="btn header__login"><i class="bi bi-person" aria-hidden="true"></i><span
+          class="header__login-text">Увійти</span></a>
+      {{/if}}
+    </div>
+  </div>
+</header>

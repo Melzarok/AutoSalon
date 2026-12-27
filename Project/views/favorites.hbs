@@ -1,0 +1,12 @@
+<section class="section section--last favorites-page">
+  <div class="container">
+    <h1 class="section__title">Обране</h1>
+    <div class="cars">
+      {{#each cars}}
+      {{> carCard}}
+      {{else}}
+      <p>Тут поки порожньо. Натисніть сердечко на картці авто, і воно з'явиться тут.</p>
+      {{/each}}
+    </div>
+  </div>
+</section>

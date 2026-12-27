@@ -1,16 +1,7 @@
-/* =====================================================================
-   AutoSalon — представлення, збережені процедури, тригер, індекси.
-   Виконувати після schema.sql і data.sql (порядок: schema → data → objects).
-   ===================================================================== */
+-- запускати після schema.sql і data.sql
 USE AutoSalon;
 GO
 
-
-/* ---------------------------------------------------------------------
-   1. ПРЕДСТАВЛЕННЯ: повна інформація про автомобіль одним рядком.
-   Замість шести JOIN у кожному запиті достатньо SELECT * FROM V_CarFull.
-   LEFT JOIN на TechSpec: технічних даних може не бути, авто все одно показуємо.
-   --------------------------------------------------------------------- */
 CREATE OR ALTER VIEW V_CarFull
 AS
 SELECT
@@ -39,13 +30,7 @@ JOIN Country co ON co.id_country = c.id_country
 LEFT JOIN TechSpec t ON t.id_car = c.id_car;
 GO
 
-
-/* ---------------------------------------------------------------------
-   2. ПРОЦЕДУРА: продані моделі марки за період.
-   Параметри дат необов'язкові: без них — за весь час.
-   Приклад: EXEC SP_SoldModelsByBrand N'Toyota';
-            EXEC SP_SoldModelsByBrand N'Toyota', '2026-10-01', '2026-12-31';
-   --------------------------------------------------------------------- */
+-- продані моделі марки, без дат рахує за весь час
 CREATE OR ALTER PROCEDURE SP_SoldModelsByBrand
 	@brand     nvarchar(50),
 	@date_from date = NULL,
@@ -72,19 +57,7 @@ BEGIN
 END;
 GO
 
-
-/* ---------------------------------------------------------------------
-   3. ПРОЦЕДУРА: оформлення продажу в транзакції.
-   Перевіряє правило салону (у клієнта має бути паспорт), додає продаж.
-   Далі спрацьовує тригер TR_Sale_Insert: перевіряє авто й роль продавця
-   і ставить авто статус 'sold'. Якщо будь-що не так — усе відкочується.
-   Приклад:
-     DECLARE @id int;
-     EXEC SP_MakeSale @id_car = 1, @id_client = 2, @id_manager = 3,
-          @payment_method = 'cash', @payment_type = 'full',
-          @sale_price = 1600000, @id_sale = @id OUTPUT;
-     SELECT @id AS new_sale;
-   --------------------------------------------------------------------- */
+-- оформлення продажу, статус авто змінює тригер TR_Sale_Insert
 CREATE OR ALTER PROCEDURE SP_MakeSale
 	@id_car         int,
 	@id_client      int,
@@ -116,20 +89,15 @@ BEGIN
 		COMMIT TRANSACTION;
 	END TRY
 	BEGIN CATCH
-		-- тригер міг уже відкотити транзакцію сам, тому перевіряємо, чи вона ще відкрита
+		-- тригер міг уже зробити ROLLBACK сам
 		IF @@TRANCOUNT > 0
 			ROLLBACK TRANSACTION;
-		THROW;   -- передаємо помилку далі (у програму або в SSMS)
+		THROW;
 	END CATCH
 END;
 GO
 
-
-/* ---------------------------------------------------------------------
-   4. ТРИГЕР: проданий автомобіль видаляти не можна.
-   INSTEAD OF замість AFTER: тригер спрацьовує ДО видалення і сам вирішує,
-   чи виконувати його. Проданий авто — це історія продажів салону.
-   --------------------------------------------------------------------- */
+-- продані авто видаляти не можна
 CREATE OR ALTER TRIGGER TR_Car_Delete ON Car
 INSTEAD OF DELETE
 AS
@@ -144,24 +112,16 @@ BEGIN
 END;
 GO
 
-
-/* ---------------------------------------------------------------------
-   5. ІНДЕКСИ на зовнішні ключі та поля, за якими часто шукають.
-   SQL Server сам створює індекс лише для PRIMARY KEY і UNIQUE,
-   для зовнішніх ключів — ні. Без індексу JOIN і пошук переглядають усю таблицю.
-   --------------------------------------------------------------------- */
+-- для зовнішніх ключів SQL Server індекси сам не створює
 CREATE INDEX IX_Model_id_brand     ON Model (id_brand);
 CREATE INDEX IX_ModelImage_id_model ON ModelImage (id_model);
 CREATE INDEX IX_Car_id_model       ON Car (id_model);
 CREATE INDEX IX_Car_id_color       ON Car (id_color);
 CREATE INDEX IX_Car_id_country     ON Car (id_country);
-CREATE INDEX IX_Car_status         ON Car (status);          -- каталог «у наявності»
+CREATE INDEX IX_Car_status         ON Car (status);
 CREATE INDEX IX_Sale_id_client     ON Sale (id_client);
 CREATE INDEX IX_Sale_id_manager    ON Sale (id_manager);
-CREATE INDEX IX_Sale_sale_date     ON Sale (sale_date);      -- звіти за період
+CREATE INDEX IX_Sale_sale_date     ON Sale (sale_date);
 CREATE INDEX IX_Request_id_user    ON Request (id_user);
 CREATE INDEX IX_Request_id_car     ON Request (id_car);
 GO
-
-
-

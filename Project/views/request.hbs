@@ -1,0 +1,48 @@
+<section class="section section--last">
+  <form class="form" action="/request" method="post" data-validate novalidate>
+    <h1 class="form__title">Заявка</h1>
+
+    <div class="field">
+      <span class="field__label">Що вас цікавить</span>
+      <div class="form__choices">
+        <label class="choice">
+          <input type="radio" name="request_type" value="test_drive" {{#if (eq values.request_type "test_drive")}}checked{{/if}} />
+          Тест-драйв
+        </label>
+        <label class="choice">
+          <input type="radio" name="request_type" value="purchase" {{#if (eq values.request_type "purchase")}}checked{{/if}} />
+          Купівля
+        </label>
+      </div>
+      <span class="field__error">{{errors.request_type}}</span>
+    </div>
+
+    <label class="field">
+      <span class="field__label">Авто</span>
+      <select class="field__control {{#if errors.id_car}}field__control--error{{/if}}" name="id_car">
+        <option value="">Виберіть авто</option>
+        {{#each cars}}
+        <option value="{{id}}" {{#if selected}}selected{{/if}}>{{title}}, {{price}}{{#if isExpected}} ({{statusText}}){{/if}}</option>
+        {{/each}}
+      </select>
+      <span class="field__error">{{errors.id_car}}</span>
+    </label>
+
+    <label class="field">
+      <span class="field__label">Бажана дата (для тест-драйву обов'язково)</span>
+      <input class="field__control {{#if errors.preferred_date}}field__control--error{{/if}}" type="date" name="preferred_date"
+        min="{{today}}" value="{{values.preferred_date}}" />
+      <span class="field__error">{{errors.preferred_date}}</span>
+    </label>
+
+    <label class="field">
+      <span class="field__label">Коментар</span>
+      <textarea class="field__control field__control--area" name="comment" rows="4" maxlength="500">{{values.comment}}</textarea>
+      <span class="field__error">{{errors.comment}}</span>
+    </label>
+
+    <button type="submit" class="btn btn--primary btn--lg">Надіслати заявку</button>
+  </form>
+</section>
+
+<script src="/js/validation.js"></script>

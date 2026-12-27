@@ -1,0 +1,58 @@
+<form class="search" id="search" action="/catalog" method="get">
+  <h2 class="search__title">Пошук авто</h2>
+  <div class="search__grid">
+    <label class="search__field">
+      <span class="search__label">Стан</span>
+      <select class="search__control" name="condition">
+        <option value="">Усі</option>
+        <option value="new" {{#if (eq filters.condition "new")}}selected{{/if}}>Нові</option>
+        <option value="used" {{#if (eq filters.condition "used")}}selected{{/if}}>З пробігом</option>
+      </select>
+    </label>
+    <label class="search__field">
+      <span class="search__label">Марка</span>
+      <select class="search__control" name="brand">
+        <option value="">Будь-яка</option>
+        {{#each search.brands}}
+        <option {{#if (eq name ../filters.brand)}}selected{{/if}}>{{name}}</option>
+        {{/each}}
+      </select>
+    </label>
+    <label class="search__field">
+      <span class="search__label">Модель</span>
+      <select class="search__control" name="model">
+        <option value="">Будь-яка</option>
+        {{#each search.brands}}
+        <optgroup label="{{name}}">
+          {{#each models}}
+          <option {{#if (eq this ../../filters.model)}}selected{{/if}}>{{this}}</option>
+          {{/each}}
+        </optgroup>
+        {{/each}}
+      </select>
+    </label>
+    <label class="search__field">
+      <span class="search__label">Ціна від, ₴</span>
+      <input class="search__control" type="number" name="price_from" value="{{filters.priceFrom}}" min="0" placeholder="500 000" />
+    </label>
+    <label class="search__field">
+      <span class="search__label">Ціна до, ₴</span>
+      <input class="search__control" type="number" name="price_to" value="{{filters.priceTo}}" min="0" placeholder="2 000 000" />
+    </label>
+    <label class="search__field">
+      <span class="search__label">Пальне</span>
+      <select class="search__control" name="fuel">
+        <option value="">Будь-яке</option>
+        {{#each search.fuels}}
+        <option {{#if (eq name ../filters.fuel)}}selected{{/if}}>{{name}}</option>
+        {{/each}}
+      </select>
+    </label>
+  </div>
+  <div class="search__actions">
+    <button type="submit" class="btn btn--primary search__submit">Шукати</button>
+    {{#if filters}}
+    <a href="/catalog" class="btn btn--outline">Скинути</a>
+    {{/if}}
+  </div>
+</form>

@@ -1,0 +1,19 @@
+<section class="section section--last">
+  <div class="container">
+    <h1 class="section__title">{{title}}</h1>
+
+    {{> searchForm}}
+
+    <p class="catalog__count">Знайдено авто: {{count}}</p>
+
+    <div class="cars">
+      {{#each cars}}
+      {{> carCard}}
+      {{else}}
+      <p>За цими умовами нічого немає. Змініть фільтри або скиньте їх.</p>
+      {{/each}}
+    </div>
+  </div>
+</section>
+
+<script src="/js/search.js"></script>

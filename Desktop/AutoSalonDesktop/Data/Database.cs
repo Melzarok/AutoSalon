@@ -5,7 +5,6 @@ using System.Data.SqlClient;
 
 namespace AutoSalonDesktop.Data
 {
-    // Уся робота з базою даних — тільки через цей клас (не в обробниках кнопок)
     public class Database
     {
         private readonly string connectionString;
@@ -15,7 +14,6 @@ namespace AutoSalonDesktop.Data
             connectionString = ConfigurationManager.ConnectionStrings["AutoSalon"].ConnectionString;
         }
 
-        // Перевірка, чи доступна база (викликаємо при запуску програми)
         public bool TestConnection(out string error)
         {
             try
@@ -34,7 +32,7 @@ namespace AutoSalonDesktop.Data
             }
         }
 
-        // SELECT: результат через DataAdapter -> DataSet -> таблиця
+        // для SELECT
         public DataTable ExecuteQuery(string sql, params SqlParameter[] parameters)
         {
             using (SqlConnection connection = new SqlConnection(connectionString))
@@ -48,7 +46,7 @@ namespace AutoSalonDesktop.Data
             }
         }
 
-        // INSERT / UPDATE / DELETE: повертає кількість змінених рядків
+        // для INSERT, UPDATE, DELETE
         public int ExecuteNonQuery(string sql, params SqlParameter[] parameters)
         {
             using (SqlConnection connection = new SqlConnection(connectionString))
@@ -60,7 +58,7 @@ namespace AutoSalonDesktop.Data
             }
         }
 
-        // Один результат (наприклад, id щойно доданого запису або COUNT)
+        // одне значення: id нового запису або COUNT
         public object ExecuteScalar(string sql, params SqlParameter[] parameters)
         {
             using (SqlConnection connection = new SqlConnection(connectionString))

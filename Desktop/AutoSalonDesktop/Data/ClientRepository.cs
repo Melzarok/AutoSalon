@@ -120,13 +120,12 @@ namespace AutoSalonDesktop.Data
             };
         }
 
-        // Порожній рядок у формі -> NULL у базі
+        // порожній рядок -> NULL
         private object DbValue(string value)
         {
             return string.IsNullOrWhiteSpace(value) ? (object)DBNull.Value : value.Trim();
         }
 
-        // NULL з бази -> null у C#
         private string Text(object value)
         {
             return value == DBNull.Value ? null : value.ToString().Trim();

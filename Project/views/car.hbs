@@ -1,0 +1,43 @@
+<section class="section section--last">
+  <div class="container">
+    <a href="/catalog" class="section__link">← До каталогу</a>
+
+    <div class="car">
+      <div class="car__photo">
+        {{#if car.photo}}
+        <img class="car__img" src="{{car.photo}}" alt="{{car.title}}" />
+        {{else}}
+        <i class="bi bi-car-front car-card__nophoto" aria-hidden="true"></i>
+        {{/if}}
+        <span class="car-card__badge car-card__badge--{{car.badgeClass}}">{{car.badge}}</span>
+      </div>
+
+      <div class="car__info">
+        <h1 class="car__title">{{car.title}}</h1>
+        <p class="car__status {{#if car.isExpected}}car__status--expected{{/if}}">{{car.statusText}}</p>
+        <p class="car__price">{{car.price}}</p>
+        <p class="car__text">{{car.description}}</p>
+        <div class="car__actions">
+          {{#unless car.isExpected}}
+          <a href="/request?type=test_drive&car={{car.id}}" class="btn btn--primary btn--lg">Записатися на тест-драйв</a>
+          {{/unless}}
+          <a href="/request?type=purchase&car={{car.id}}" class="btn btn--outline btn--lg">Залишити заявку</a>
+          <button type="button" class="fav btn btn--outline btn--icon btn--lg" data-id="{{car.id}}" aria-label="Обране"
+            aria-pressed="{{#if (includes @root.favorites car.id)}}true{{else}}false{{/if}}">
+            <i class="bi {{#if (includes @root.favorites car.id)}}bi-heart-fill{{else}}bi-heart{{/if}}" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="section__title">Характеристики</h2>
+    <dl class="specs">
+      {{#each car.details}}
+      <div class="specs__row">
+        <dt class="specs__label">{{label}}</dt>
+        <dd class="specs__value">{{value}}</dd>
+      </div>
+      {{/each}}
+    </dl>
+  </div>
+</section>

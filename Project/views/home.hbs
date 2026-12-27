@@ -1,0 +1,88 @@
+<section class="hero">
+  <div class="hero__container container">
+    <div class="hero__content">
+      <p class="hero__eyebrow">Нові та вживані авто</p>
+      <h1 class="hero__title">Знайдіть авто, яке їде у ваш ритм</h1>
+      <p class="hero__text">Перевірені автомобілі в наявності, прозорі ціни та тест-драйв у зручний для вас день.
+      </p>
+      <div class="hero__actions">
+        <a href="/request?type=test_drive" class="btn btn--primary btn--lg">Записатися на тест-драйв</a>
+        <a href="/catalog" class="btn btn--outline btn--lg">Обрати авто</a>
+      </div>
+    </div>
+    <img class="hero__image" src="/image/hero.jpg" alt="Автомобіль у салоні AutoSalon" />
+  </div>
+</section>
+
+<section class="container">
+  <div class="clock">
+    <span class="clock__time"></span>
+    <span class="clock__date"></span>
+    <span class="clock__status"></span>
+  </div>
+</section>
+
+
+<section class="section">
+  <div class="container">
+    <h2 class="section__title">Що вас цікавить?</h2>
+    <div class="interests">
+      <a href="/catalog?condition=new" class="interest">
+        <i class="bi bi-car-front interest__icon" aria-hidden="true"></i>
+        <span class="interest__title">Нові авто</span>
+        <span class="interest__text">Автомобілі з салону, 0 км пробігу</span>
+      </a>
+      <a href="/catalog?condition=used" class="interest">
+        <i class="bi bi-clock-history interest__icon" aria-hidden="true"></i>
+        <span class="interest__title">З пробігом</span>
+        <span class="interest__text">Перевірені вживані автомобілі</span>
+      </a>
+      <a href="/request?type=test_drive" class="interest">
+        <i class="bi bi-calendar-event interest__icon" aria-hidden="true"></i>
+        <span class="interest__title">Тест-драйв</span>
+        <span class="interest__text">Оберіть авто та зручний день</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<section class="section">
+  <div class="container">
+    {{> searchForm}}
+  </div>
+</section>
+
+
+<section class="section">
+  <div class="container">
+    <div class="section__head">
+      <h2 class="section__title">Авто в наявності</h2>
+      <a href="/catalog" class="section__link">Дивитись усі →</a>
+    </div>
+
+    <div class="cars">
+      {{#each cars}}
+      {{> carCard}}
+      {{else}}
+      <p>Зараз немає авто в наявності.</p>
+      {{/each}}
+    </div>
+  </div>
+</section>
+
+<!-- ТЕСТ-ДРАЙВ -->
+<section class="section section--last">
+  <div class="container">
+    <div class="cta">
+      <div class="cta__content">
+        <h2 class="cta__title">Не впевнені? Спробуйте за кермом</h2>
+        <p class="cta__text">Запишіться на безкоштовний тест-драйв будь-якого авто з наявності.</p>
+      </div>
+      <a href="/request?type=test_drive" class="btn btn--primary btn--lg">Записатися</a>
+    </div>
+  </div>
+</section>
+
+<script src="/js/search.js"></script>
+<script src="/js/clock.js"></script>

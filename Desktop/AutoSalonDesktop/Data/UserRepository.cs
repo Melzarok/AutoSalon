@@ -14,7 +14,6 @@ namespace AutoSalonDesktop.Data
             this.database = database;
         }
 
-        // Вхід співробітника: повертає User або null (причина — в error)
         public User Login(string login, string password, out string error)
         {
             DataTable table = database.ExecuteQuery(
@@ -45,7 +44,6 @@ namespace AutoSalonDesktop.Data
             return new User((int)row["id_user"], (string)row["login"], role);
         }
 
-        // Список співробітників (для адміністратора)
         public UserCollection GetStaff()
         {
             DataTable table = database.ExecuteQuery(
@@ -60,7 +58,7 @@ namespace AutoSalonDesktop.Data
             return users;
         }
 
-        // Блокування / розблокування. Запис не видаляється — продажі співробітника залишаються
+        // не видаляємо, щоб залишились його продажі
         public void SetActive(User user, bool active)
         {
             database.ExecuteNonQuery(
@@ -69,7 +67,7 @@ namespace AutoSalonDesktop.Data
                 new SqlParameter("@id", user.Id));
         }
 
-        // Повне видалення — лише для запису без продажів (наприклад, створеного помилково)
+        // видалити можна тільки того, хто нічого не продав
         public bool Delete(User user, out string error)
         {
             try
@@ -86,7 +84,7 @@ namespace AutoSalonDesktop.Data
             }
         }
 
-        // Новий співробітник: пароль зберігаємо лише у вигляді хешу
+        // у базу йде тільки хеш пароля
         public User AddStaff(string login, string password, UserRole role)
         {
             string hash = BCrypt.Net.BCrypt.HashPassword(password);

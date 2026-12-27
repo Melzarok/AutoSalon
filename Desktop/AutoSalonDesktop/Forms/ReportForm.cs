@@ -7,12 +7,12 @@ using AutoSalonDesktop.Data;
 
 namespace AutoSalonDesktop.Forms
 {
-    // Вікно звітів: вибір звіту і періоду -> таблиця + діаграма
     public class ReportForm : Form
     {
         private readonly ReportRepository reportRepository;
 
-        private ComboBox cmbReport;
+        private ComboBox cmbReport, cmbParameter;
+        private Label lblParameter;
         private DateTimePicker dtpFrom, dtpTo;
         private ListView listReport;
         private Chart chart;
@@ -32,7 +32,7 @@ namespace AutoSalonDesktop.Forms
             Size = new Size(950, 680);
             MinimumSize = new Size(800, 500);
 
-            Panel top = new Panel { Dock = DockStyle.Top, Height = 46 };
+            Panel top = new Panel { Dock = DockStyle.Top, Height = 80 };
             Label lblReport = new Label { Text = "Звіт:", Location = new Point(8, 13), AutoSize = true };
             cmbReport = new ComboBox { Location = new Point(52, 10), Width = 270, DropDownStyle = ComboBoxStyle.DropDownList };
             cmbReport.Items.AddRange(new object[]
@@ -40,7 +40,11 @@ namespace AutoSalonDesktop.Forms
                 "Продажі за марками",
                 "Продажі за менеджерами",
                 "Продажі за місяцями",
-                "Авто в наявності за марками"
+                "Авто в наявності за марками",
+                "Технічні дані моделі",
+                "Продані моделі марки",
+                "Клієнти за видом оплати",
+                "Авто дорожчі за середню ціну марки"
             });
             cmbReport.SelectedIndex = 0;
             cmbReport.SelectedIndexChanged += CmbReport_SelectedIndexChanged;
@@ -51,7 +55,7 @@ namespace AutoSalonDesktop.Forms
                 Location = new Point(360, 10),
                 Width = 120,
                 Format = DateTimePickerFormat.Short,
-                Value = new DateTime(DateTime.Today.Year, 1, 1)   // з початку року
+                Value = new DateTime(DateTime.Today.Year, 1, 1)
             };
             Label lblTo = new Label { Text = "по:", Location = new Point(490, 13), AutoSize = true };
             dtpTo = new DateTimePicker
@@ -66,7 +70,19 @@ namespace AutoSalonDesktop.Forms
             btnBuild.Click += BtnBuild_Click;
             AcceptButton = btnBuild;
 
-            top.Controls.AddRange(new Control[] { lblReport, cmbReport, lblFrom, dtpFrom, lblTo, dtpTo, btnBuild });
+            lblParameter = new Label { Location = new Point(8, 49), AutoSize = true, Visible = false };
+            cmbParameter = new ComboBox
+            {
+                Location = new Point(90, 46),
+                Width = 232,
+                DropDownStyle = ComboBoxStyle.DropDownList,
+                Visible = false
+            };
+
+            top.Controls.AddRange(new Control[]
+            {
+                lblReport, cmbReport, lblFrom, dtpFrom, lblTo, dtpTo, btnBuild, lblParameter, cmbParameter
+            });
 
             listReport = new ListView
             {
@@ -88,19 +104,70 @@ namespace AutoSalonDesktop.Forms
                 Font = new Font("Segoe UI", 10, FontStyle.Bold)
             };
 
-            // Порядок додавання важливий для Dock: Fill — першим
+            // Dock = Fill додавати першим
             Controls.Add(listReport);
             Controls.Add(chart);
             Controls.Add(lblTotal);
             Controls.Add(top);
         }
 
-        // Для звіту про склад період не потрібен — вимикаємо дати
+        private bool HasParameter(int index)
+        {
+            return index >= 4 && index <= 6;
+        }
+
+        // період потрібен тільки для звітів про продажі
         private void CmbReport_SelectedIndexChanged(object sender, EventArgs e)
         {
-            bool needsPeriod = cmbReport.SelectedIndex != 3;
+            int index = cmbReport.SelectedIndex;
+            bool needsPeriod = index != 3 && index != 4 && index != 7;
             dtpFrom.Enabled = needsPeriod;
             dtpTo.Enabled = needsPeriod;
+
+            lblParameter.Visible = HasParameter(index);
+            cmbParameter.Visible = HasParameter(index);
+            if (!HasParameter(index))
+                return;
+
+            try
+            {
+                DataTable items;
+                if (index == 4)
+                {
+                    lblParameter.Text = "Модель:";
+                    items = reportRepository.Models();
+                }
+                else if (index == 5)
+                {
+                    lblParameter.Text = "Марка:";
+                    items = reportRepository.Brands();
+                }
+                else
+                {
+                    lblParameter.Text = "Оплата:";
+                    items = PaymentTypes();
+                }
+
+                cmbParameter.DataSource = null;
+                cmbParameter.DisplayMember = "title";
+                cmbParameter.ValueMember = "id";
+                cmbParameter.DataSource = items;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Помилка бази даних: " + ex.Message, "AutoSalon",
+                                MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private DataTable PaymentTypes()
+        {
+            DataTable types = new DataTable();
+            types.Columns.Add("id", typeof(string));
+            types.Columns.Add("title", typeof(string));
+            types.Rows.Add("credit", "Кредит");
+            types.Rows.Add("full", "Повна оплата");
+            return types;
         }
 
         private void BtnBuild_Click(object sender, EventArgs e)
@@ -111,9 +178,15 @@ namespace AutoSalonDesktop.Forms
                 return;
             }
 
+            if (HasParameter(cmbReport.SelectedIndex) && cmbParameter.SelectedValue == null)
+            {
+                MessageBox.Show("Оберіть параметр звіту.", "AutoSalon");
+                return;
+            }
+
             DataTable table;
-            string valueColumn;          // який стовпець показувати на діаграмі
-            SeriesChartType chartType;   // вид діаграми
+            string valueColumn;
+            SeriesChartType chartType;
 
             try
             {
@@ -134,9 +207,31 @@ namespace AutoSalonDesktop.Forms
                         valueColumn = "Сума";
                         chartType = SeriesChartType.Line;
                         break;
-                    default:
+                    case 3:
                         table = reportRepository.StockByBrand();
                         valueColumn = "Авто в наявності";
+                        chartType = SeriesChartType.Column;
+                        break;
+                    case 4:
+                        table = reportRepository.TechData((int)cmbParameter.SelectedValue);
+                        valueColumn = null;
+                        chartType = SeriesChartType.Column;
+                        break;
+                    case 5:
+                        table = reportRepository.SoldModels((string)cmbParameter.SelectedValue,
+                                                            dtpFrom.Value, dtpTo.Value);
+                        valueColumn = "Продажів";
+                        chartType = SeriesChartType.Column;
+                        break;
+                    case 6:
+                        table = reportRepository.ClientsByPaymentType((string)cmbParameter.SelectedValue,
+                                                                      dtpFrom.Value, dtpTo.Value);
+                        valueColumn = null;
+                        chartType = SeriesChartType.Column;
+                        break;
+                    default:
+                        table = reportRepository.CarsAboveBrandAverage();
+                        valueColumn = null;
                         chartType = SeriesChartType.Column;
                         break;
                 }
@@ -149,11 +244,12 @@ namespace AutoSalonDesktop.Forms
             }
 
             FillTable(table);
-            FillChart(table, valueColumn, chartType);
+            chart.Visible = valueColumn != null;
+            if (valueColumn != null)
+                FillChart(table, valueColumn, chartType);
             FillTotal(table);
         }
 
-        // Таблиця будується з DataTable: стовпці і рядки беруться прямо з результату запиту
         private void FillTable(DataTable table)
         {
             listReport.BeginUpdate();
@@ -182,37 +278,70 @@ namespace AutoSalonDesktop.Forms
                 IsValueShownAsLabel = chartType != SeriesChartType.Pie
             };
 
-            // X — перший стовпець (марка / менеджер / місяць), Y — обраний стовпець
             foreach (DataRow row in table.Rows)
-                series.Points.AddXY(row[0].ToString(), Convert.ToDouble(row[valueColumn]));
+            {
+                if (!IsTotalRow(row))
+                    series.Points.AddXY(row[0].ToString(), Convert.ToDouble(row[valueColumn]));
+            }
 
             if (chartType == SeriesChartType.Pie)
-                series.Label = "#PERCENT{P0}";   // на секторах — відсотки
+                series.Label = "#PERCENT{P0}";
 
             chart.Series.Add(series);
+
+            // скидаємо шкалу від попереднього звіту
+            ChartArea area = chart.ChartAreas["main"];
+            area.AxisY.Minimum = double.NaN;
+            area.AxisY.Maximum = double.NaN;
+            area.AxisY.Interval = double.NaN;
+
+            // для кількості тільки цілі поділки
+            if (valueColumn == "Авто в наявності" || valueColumn == "Продажів")
+            {
+                double max = 0;
+                foreach (DataPoint point in series.Points)
+                    max = Math.Max(max, point.YValues[0]);
+                area.AxisY.Interval = Math.Max(1, Math.Ceiling(max / 10));
+            }
+            area.RecalculateAxesScale();
+        }
+
+        // рядок «Разом» додає ROLLUP, на діаграму його не беремо
+        private bool IsTotalRow(DataRow row)
+        {
+            return row[0].ToString() == "Разом";
         }
 
         private void FillTotal(DataTable table)
         {
             if (table.Rows.Count == 0)
             {
-                lblTotal.Text = "За обраний період даних немає.  ";
+                lblTotal.Text = "Даних немає.  ";
                 return;
             }
 
-            // Сума по стовпцю «Сума» (або «Вартість» для складу)
+            if (!table.Columns.Contains("Сума") && !table.Columns.Contains("Вартість"))
+            {
+                lblTotal.Text = "Записів: " + table.Rows.Count + "  ";
+                return;
+            }
+
             string sumColumn = table.Columns.Contains("Сума") ? "Сума" : "Вартість";
             decimal total = 0;
             foreach (DataRow row in table.Rows)
-                total += Convert.ToDecimal(row[sumColumn]);
+            {
+                if (!IsTotalRow(row))
+                    total += Convert.ToDecimal(row[sumColumn]);
+            }
             lblTotal.Text = "Разом: " + total.ToString("N2") + "  ";
         }
 
-        // Гроші — з роздільниками і 2 знаками, решта — як є
         private string FormatValue(object value)
         {
             if (value is decimal money)
                 return money.ToString("N2");
+            if (value is DateTime date)
+                return date.ToShortDateString();
             return value.ToString();
         }
     }

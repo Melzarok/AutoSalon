@@ -8,7 +8,6 @@ using AutoSalonDesktop.Models;
 
 namespace AutoSalonDesktop.Forms
 {
-    // Головне вікно: вкладки Автомобілі / Клієнти / Продажі, доступ за роллю
     public class MainForm : Form
     {
         private readonly User currentUser;
@@ -33,7 +32,7 @@ namespace AutoSalonDesktop.Forms
         private Label lblStaffInfo;
         private ToolStripStatusLabel statusLabel;
 
-        // true — користувач натиснув «Змінити користувача»; Program знову покаже вікно входу
+        // щоб Program знову показав вікно входу
         public bool LogoutRequested { get; private set; }
 
         public MainForm(User currentUser, Database database)
@@ -49,8 +48,6 @@ namespace AutoSalonDesktop.Forms
             LoadData();
         }
 
-        // ---------- Побудова інтерфейсу ----------
-
         private void BuildInterface()
         {
             Text = "AutoSalon — " + currentUser.DisplayName;
@@ -64,7 +61,7 @@ namespace AutoSalonDesktop.Forms
             tabs.TabPages.Add(BuildClientsTab());
             tabs.TabPages.Add(BuildSalesTab());
             if (currentUser.CanManageUsers)
-                tabs.TabPages.Add(BuildStaffTab());   // вкладка лише для адміністратора
+                tabs.TabPages.Add(BuildStaffTab());
 
             MenuStrip menu = new MenuStrip();
             ToolStripMenuItem fileMenu = new ToolStripMenuItem("Файл");
@@ -78,7 +75,6 @@ namespace AutoSalonDesktop.Forms
             fileMenu.DropDownItems.Add(exitItem);
             menu.Items.Add(fileMenu);
 
-            // Пункт «Звіти» — лише для керівника та адміністратора
             if (currentUser.CanViewReports)
                 menu.Items.Add(new ToolStripMenuItem("Звіти", null, ReportsItem_Click));
             MainMenuStrip = menu;
@@ -87,7 +83,7 @@ namespace AutoSalonDesktop.Forms
             statusLabel = new ToolStripStatusLabel();
             status.Items.Add(statusLabel);
 
-            // Елемент з Dock = Fill додається першим, інакше меню і рядок стану його перекриють
+            // Dock = Fill додавати першим, інакше перекриє меню
             Controls.Add(tabs);
             Controls.Add(menu);
             Controls.Add(status);
@@ -120,7 +116,6 @@ namespace AutoSalonDesktop.Forms
             top.Controls.Add(lblSearch);
             top.Controls.Add(txtClientSearch);
 
-            // Кнопки бачать лише ті, кому дозволено змінювати клієнтів
             if (currentUser.CanEditClients)
             {
                 Button btnAdd = new Button { Text = "Додати", Location = new Point(390, 7), Size = new Size(100, 28) };
@@ -136,7 +131,7 @@ namespace AutoSalonDesktop.Forms
                 new[] { "ПІБ", "Телефон", "Email", "Паспорт", "Покупок", "Адреса" },
                 new[] { 260, 140, 230, 110, 80, 320 });
             if (currentUser.CanEditClients)
-                listClients.DoubleClick += BtnEditClient_Click;   // подвійний клік = «Змінити»
+                listClients.DoubleClick += BtnEditClient_Click;
 
             page.Controls.Add(listClients);
             page.Controls.Add(top);
@@ -162,7 +157,6 @@ namespace AutoSalonDesktop.Forms
             page.Controls.Add(listSales);
             page.Controls.Add(lblSalesTotal);
 
-            // Оформлювати продажі можуть лише менеджер і адміністратор
             if (currentUser.CanSell)
             {
                 Panel top = new Panel { Dock = DockStyle.Top, Height = 42 };
@@ -197,7 +191,6 @@ namespace AutoSalonDesktop.Forms
             return page;
         }
 
-        // Однакові налаштування для всіх таблиць
         private ListView CreateListView(string[] columns, int[] widths)
         {
             ListView list = new ListView
@@ -213,8 +206,6 @@ namespace AutoSalonDesktop.Forms
                 list.Columns.Add(columns[i], widths[i]);
             return list;
         }
-
-        // ---------- Завантаження і показ даних ----------
 
         private void LoadData()
         {
@@ -232,7 +223,6 @@ namespace AutoSalonDesktop.Forms
                 return;
             }
 
-            // Підписка на подію колекції: змінився список клієнтів — перемальовуємо таблицю
             clients.Changed += Clients_Changed;
 
             FillCarTree();
@@ -246,7 +236,6 @@ namespace AutoSalonDesktop.Forms
             UpdateStatus();
         }
 
-        // Дерево: Марка -> Модель -> конкретні авто
         private void FillCarTree()
         {
             treeCars.BeginUpdate();
@@ -260,7 +249,7 @@ namespace AutoSalonDesktop.Forms
                     foreach (Car car in cars.FindByModel(brand, model))
                     {
                         TreeNode carNode = modelNode.Nodes.Add(car.Color + ", " + car.Year + " — " + car.StatusText);
-                        carNode.Tag = car;   // у вузлі зберігаємо сам об'єкт
+                        carNode.Tag = car;
                         if (car.Status == CarStatus.Sold)
                             carNode.ForeColor = Color.Gray;
                     }
@@ -316,7 +305,7 @@ namespace AutoSalonDesktop.Forms
 
         private void FillSales()
         {
-            // Менеджер бачить лише свої продажі, керівник і адміністратор — усі
+            // менеджер бачить тільки свої продажі
             List<Sale> list = currentUser.Role == UserRole.Manager
                 ? sales.FindByManager(currentUser.Id)
                 : new List<Sale>(sales.GetAll());
@@ -372,7 +361,6 @@ namespace AutoSalonDesktop.Forms
                 cars.Count, cars.GetAvailable().Count, clients.Count, sales.Count);
         }
 
-        // Обраний у списку клієнт або null
         private Client SelectedClient()
         {
             if (listClients.SelectedItems.Count == 0)
@@ -383,16 +371,14 @@ namespace AutoSalonDesktop.Forms
             return (Client)listClients.SelectedItems[0].Tag;
         }
 
-        // ---------- Обробники подій ----------
-
         private void TreeCars_AfterSelect(object sender, TreeViewEventArgs e)
         {
             List<Car> selected;
-            if (e.Node.Level == 0)            // марка
+            if (e.Node.Level == 0)
                 selected = cars.FindByBrand(e.Node.Text);
-            else if (e.Node.Level == 1)       // модель
+            else if (e.Node.Level == 1)
                 selected = cars.FindByModel(e.Node.Parent.Text, e.Node.Text);
-            else                              // конкретне авто
+            else
                 selected = new List<Car> { (Car)e.Node.Tag };
 
             FillCarList(selected);
@@ -414,7 +400,7 @@ namespace AutoSalonDesktop.Forms
             using (ClientForm form = new ClientForm(clientRepository, null))
             {
                 if (form.ShowDialog(this) == DialogResult.OK)
-                    clients.Add(form.Result);   // колекція викличе Changed -> таблиця оновиться
+                    clients.Add(form.Result); // таблиця оновиться через подію Changed
             }
         }
 
@@ -428,7 +414,6 @@ namespace AutoSalonDesktop.Forms
             {
                 if (form.ShowDialog(this) == DialogResult.OK)
                 {
-                    // Замінюємо старий об'єкт новим, з тим самим Id
                     clients.Remove(client);
                     clients.Add(form.Result);
                 }
@@ -465,7 +450,7 @@ namespace AutoSalonDesktop.Forms
             {
                 if (form.ShowDialog(this) == DialogResult.OK)
                 {
-                    // Тригер у базі змінив статус авто на 'sold' — перечитуємо все з бази
+                    // статус авто змінив тригер, тому перечитуємо з бази
                     LoadData();
                     MessageBox.Show("Продаж оформлено.", "AutoSalon",
                                     MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -483,12 +468,11 @@ namespace AutoSalonDesktop.Forms
             using (StaffForm form = new StaffForm(userRepository))
             {
                 if (form.ShowDialog(this) == DialogResult.OK)
-                    staff.Add(form.Result);   // колекція викличе Changed -> таблиця оновиться
+                    staff.Add(form.Result); // таблиця оновиться через подію Changed
             }
         }
 
-        // Обраний співробітник або null. Власний обліковий запис змінювати не можна,
-        // інакше адміністратор може заблокувати сам себе і ніхто не зможе керувати акаунтами
+        // себе вибрати не можна, щоб адмін не заблокував сам себе
         private User SelectedStaff()
         {
             if (listStaff.SelectedItems.Count == 0)
@@ -520,7 +504,6 @@ namespace AutoSalonDesktop.Forms
             try
             {
                 userRepository.SetActive(user, newActive);
-                // Замінюємо об'єкт новим з іншим статусом -> подія Changed оновить таблицю
                 staff.Remove(user);
                 staff.Add(new User(user.Id, user.Login, user.Role, newActive));
             }

@@ -52,7 +52,7 @@ namespace AutoSalonDesktop.Data
             return sales;
         }
 
-        // Оформлення продажу. Статус авто 'sold' ставить тригер TR_Sale_Insert у базі
+        // статус sold ставить тригер TR_Sale_Insert
         public bool Add(Sale sale, out string error)
         {
             if (!sale.Validate(out error))
@@ -77,7 +77,7 @@ namespace AutoSalonDesktop.Data
             }
             catch (SqlException ex) when (ex.Number >= 50000)
             {
-                error = ex.Message;   // текст помилки з тригера
+                error = ex.Message; // текст з тригера
                 return false;
             }
         }

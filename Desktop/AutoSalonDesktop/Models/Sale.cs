@@ -25,7 +25,6 @@ namespace AutoSalonDesktop.Models
         public PaymentType Type { get; set; }
         public decimal Price { get; set; }
 
-        // Для показу у списках (заповнюються при читанні з бази)
         public string CarName { get; set; }
         public string ClientName { get; set; }
         public string ManagerLogin { get; set; }

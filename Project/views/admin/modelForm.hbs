@@ -1,0 +1,46 @@
+<section class="section section--last">
+  <form class="form" action="{{action}}" method="post" enctype="multipart/form-data" novalidate>
+    <h1 class="form__title">{{title}}</h1>
+    {{> field name="name_brand" label="Марка" type="text" value=values.name_brand error=errors.name_brand list="brands" autocomplete="off"}}
+    {{> field name="name_model" label="Модель" type="text" value=values.name_model error=errors.name_model autocomplete="off"}}
+
+    <datalist id="brands">
+      {{#each brands}}
+      <option value="{{name}}"></option>
+      {{/each}}
+    </datalist>
+
+    <label class="field">
+      <span class="field__label">Опис</span>
+      <textarea class="field__control field__control--area" name="description" rows="3" maxlength="500">{{values.description}}</textarea>
+      <span class="field__error">{{errors.description}}</span>
+    </label>
+
+    <div class="field">
+      <span class="field__label">Кольори</span>
+      <div class="form__choices">
+        {{#each colors}}
+        <label class="choice choice--small" {{#if isUsed}}title="У цьому кольорі вже є авто" {{/if}}>
+          <input type="checkbox" name="colors" value="{{id_color}}" {{#if isChosen}}checked{{/if}} {{#if isUsed}}disabled{{/if}} />
+          {{name}}
+        </label>
+        {{/each}}
+      </div>
+    </div>
+    {{> field name="new_color" label="Новий колір, якщо немає в списку" type="text" value=values.new_color error=errors.new_color autocomplete="off"}}
+
+    <label class="field">
+      <span class="field__label">Фото, JPG, PNG або WEBP до 5 МБ</span>
+      {{#if photo}}
+      <img class="form__photo" src="{{photo}}" alt="Поточне фото" />
+      {{/if}}
+      <input class="form__file" type="file" name="photo" accept="image/jpeg,image/png,image/webp" />
+      <span class="field__error">{{errors.photo}}</span>
+    </label>
+
+    <div class="form__choices">
+      <button type="submit" class="btn btn--primary">Зберегти</button>
+      <a href="/admin/models" class="btn btn--outline">Скасувати</a>
+    </div>
+  </form>
+</section>

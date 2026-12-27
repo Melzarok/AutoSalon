@@ -8,7 +8,6 @@ using AutoSalonDesktop.Models;
 
 namespace AutoSalonDesktop.Forms
 {
-    // Новий обліковий запис співробітника (відкриває лише адміністратор)
     public class StaffForm : Form
     {
         private readonly UserRepository userRepository;
@@ -78,7 +77,7 @@ namespace AutoSalonDesktop.Forms
         {
             string login = txtLogin.Text.Trim();
 
-            // Логін латиницею: стовпець login у базі varchar, кирилиця там не зберігається
+            // у базі login varchar, кирилиця не збережеться
             if (!Regex.IsMatch(login, @"^[A-Za-z0-9._]{3,30}$"))
             {
                 lblError.Text = "Логін: 3–30 символів, латинські літери, цифри, крапка або _.";
@@ -105,7 +104,6 @@ namespace AutoSalonDesktop.Forms
 
             try
             {
-                // Пароль у базу не потрапляє: AddStaff зберігає лише BCrypt-хеш
                 Result = userRepository.AddStaff(login, txtPassword.Text, role);
                 DialogResult = DialogResult.OK;
             }

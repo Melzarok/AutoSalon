@@ -1,0 +1,23 @@
+<section class="section section--last">
+  <form class="form form--login" action="/login" method="post" data-validate novalidate>
+    <h1 class="form__title">Вхід</h1>
+    {{#if errors.form}}
+    <p class="form__error" role="alert">{{errors.form}}</p>
+    {{/if}}
+    {{> field name="login" label="Email" type="text" value=values.login error=errors.login autocomplete="username"}}
+    {{> field name="password" label="Пароль" type="password" error=errors.password autocomplete="current-password"}}
+    <label class="choice choice--small">
+      <input type="checkbox" id="show-password" />
+      Показати пароль
+    </label>
+    <label class="choice choice--small form__remember">
+      <input type="checkbox" name="remember" {{#if (eq values.remember "on")}}checked{{/if}} />
+      Запам'ятати мене
+    </label>
+    <button type="submit" class="btn btn--primary btn--lg">Увійти</button>
+    <p class="form__note">Ще немає облікового запису? <a href="/register">Зареєструватися</a></p>
+  </form>
+</section>
+
+<script src="/js/showPassword.js"></script>
+<script src="/js/validation.js"></script>

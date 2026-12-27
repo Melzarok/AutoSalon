@@ -2,7 +2,6 @@
 
 namespace AutoSalonDesktop.Models
 {
-    // Абстрактний базовий клас: у кожної сутності є Id і назва для показу у списках
     public abstract class EntityBase
     {
         public int Id { get; private set; }
@@ -12,10 +11,9 @@ namespace AutoSalonDesktop.Models
             Id = id;
         }
 
-        // Кожен нащадок сам визначає, як він виглядає у списку
         public abstract string DisplayName { get; }
 
-        // Id нового запису стає відомим лише після INSERT у базу
+        // id відомий тільки після INSERT
         public void AssignId(int id)
         {
             if (Id != 0)

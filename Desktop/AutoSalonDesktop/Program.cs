@@ -21,14 +21,14 @@ namespace AutoSalonDesktop
 
             Data.UserRepository userRepository = new Data.UserRepository(database);
 
-            // Цикл: вхід -> головне вікно -> (якщо «Змінити користувача») знову вхід
+            // після «Змінити користувача» знову показуємо вхід
             while (true)
             {
                 Models.User user;
                 using (Forms.LoginForm loginForm = new Forms.LoginForm(userRepository))
                 {
                     if (loginForm.ShowDialog() != DialogResult.OK)
-                        return;   // закрили вікно входу — програма завершується
+                        return;
                     user = loginForm.LoggedUser;
                 }
 
@@ -36,7 +36,7 @@ namespace AutoSalonDesktop
                 {
                     mainForm.ShowDialog();
                     if (!mainForm.LogoutRequested)
-                        return;   // натиснули «Вихід» або хрестик — програма завершується
+                        return;
                 }
             }
         }

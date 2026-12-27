@@ -15,13 +15,11 @@ namespace AutoSalonDesktop.Collections
             return FindAll(car => car.Brand == brand && car.Model == model);
         }
 
-        // Авто, які можна продати (у наявності)
         public List<Car> GetAvailable()
         {
             return FindAll(car => car.CanBeSold);
         }
 
-        // Список марок без повторів, за алфавітом — для першого рівня TreeView
         public List<string> GetBrands()
         {
             List<string> brands = new List<string>();
@@ -34,7 +32,6 @@ namespace AutoSalonDesktop.Collections
             return brands;
         }
 
-        // Моделі однієї марки — для другого рівня TreeView
         public List<string> GetModels(string brand)
         {
             List<string> models = new List<string>();

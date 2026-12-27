@@ -6,7 +6,7 @@ using AutoSalonDesktop.Models;
 
 namespace AutoSalonDesktop.Forms
 {
-    // Додавання (client == null) або зміна даних клієнта
+    // client == null - додаємо нового
     public class ClientForm : Form
     {
         private readonly ClientRepository clientRepository;
@@ -16,7 +16,6 @@ namespace AutoSalonDesktop.Forms
                         txtEmail, txtSeries, txtNumber, txtAddress;
         private Label lblError;
 
-        // Збережений клієнт (з Id із бази) — головна форма забирає його звідси
         public Client Result { get; private set; }
 
         public ClientForm(ClientRepository clientRepository, Client client)
@@ -48,7 +47,7 @@ namespace AutoSalonDesktop.Forms
             txtAddress = AddField("Адреса:", 7);
 
             txtSeries.MaxLength = 2;
-            txtSeries.CharacterCasing = CharacterCasing.Upper;   // серія завжди великими літерами
+            txtSeries.CharacterCasing = CharacterCasing.Upper;
             txtNumber.MaxLength = 6;
             if (original == null)
                 txtPhone.Text = "+380";
@@ -62,17 +61,16 @@ namespace AutoSalonDesktop.Forms
                 Text = "Скасувати",
                 Location = new Point(334, 362),
                 Size = new Size(100, 32),
-                DialogResult = DialogResult.Cancel   // закриває форму без збереження
+                DialogResult = DialogResult.Cancel
             };
-            AcceptButton = btnSave;   // Enter
-            CancelButton = btnCancel; // Esc
+            AcceptButton = btnSave;
+            CancelButton = btnCancel;
 
             Controls.Add(lblError);
             Controls.Add(btnSave);
             Controls.Add(btnCancel);
         }
 
-        // Підпис і поле вводу в рядку row (щоб не повторювати однаковий код 8 разів)
         private TextBox AddField(string caption, int row)
         {
             int y = 14 + row * 34;
@@ -96,7 +94,7 @@ namespace AutoSalonDesktop.Forms
 
         private void BtnSave_Click(object sender, EventArgs e)
         {
-            // Новий об'єкт з даних форми. Оригінал не чіпаємо, поки база не підтвердить збереження
+            // старий об'єкт не чіпаємо, поки база не зберегла
             Client client = new Client(original == null ? 0 : original.Id)
             {
                 LastName = txtLastName.Text.Trim(),

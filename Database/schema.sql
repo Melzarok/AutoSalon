@@ -1,7 +1,4 @@
---CREATE DATABASE AutoSalon
---GO
---USE AutoSalon;
---GO
+-- запускати в порожній базі AutoSalon
 
 CREATE TABLE Country (
 	id_country int IDENTITY(1,1) CONSTRAINT PK_Country PRIMARY KEY,
@@ -97,7 +94,7 @@ CREATE TABLE AppUser(
 	password_hash varchar(60) NOT NULL,
 	role varchar(10) NOT NULL CONSTRAINT Def_AppUser_role DEFAULT 'client' CONSTRAINT Ch_AppUser_role CHECK(role IN('client', 'manager', 'director', 'admin')),
 	id_client int NULL CONSTRAINT FK_AppUser_Client REFERENCES Client(id_client),
-	is_active bit NOT NULL CONSTRAINT Def_AppUser_is_active DEFAULT 1,  -- 0 = заблоковано (звільнений співробітник)
+	is_active bit NOT NULL CONSTRAINT Def_AppUser_is_active DEFAULT 1, -- 0 = заблоковано
 
 	CONSTRAINT Ch_AppUser_ClientLink CHECK (role IN('manager', 'director', 'admin') OR id_client IS NOT NULL)
 );
@@ -132,8 +129,7 @@ CREATE UNIQUE INDEX Q_Client_Passport ON Client (passport_series, passport_numbe
 CREATE UNIQUE INDEX Q_AppUser_Client  ON AppUser (id_client) WHERE id_client IS NOT NULL;
 GO
 
--- Триггер: цвет авто должен быть одним из допустимых цветов его модели (пара есть в ModelColor).
--- FK_Car_Color проверяет только, что цвет есть в Color, поэтому нужна отдельная проверка.
+-- колір авто має бути серед кольорів його моделі
 CREATE TRIGGER TR_Car_ColorOfModel ON Car
 AFTER INSERT, UPDATE
 AS
@@ -152,9 +148,7 @@ BEGIN
 END;
 GO
 
-
--- Тригер на продаж: продати можна лише авто «у наявності»; оформлює лише менеджер або адміністратор;
--- після продажу авто автоматично отримує статус 'sold'.
+-- продати можна тільки авто в наявності, після продажу ставимо sold
 CREATE TRIGGER TR_Sale_Insert ON Sale
 AFTER INSERT
 AS
